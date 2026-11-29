@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
 import "./artworkCard.scss";
@@ -19,26 +19,16 @@ export default function ArtworkCard({
   category,
   image,
   title,
-  index = 0
+  index = 99, // было 0: из-за этого priority включался у всех карточек
 }: ArtworkCardProps) {
-  const router = useRouter();
   const { t } = useTranslation();
 
-  const handleClick = () => {
-    router.push(`/artwork/${category}/${id}`);
-  };
-
   return (
-    <div className="artwork-card" onClick={handleClick}>
+    <Link href={`/artwork/${category}/${id}`} className="artwork-card">
       <div className="category-frame-wrapper">
-        
-        {/* BACK GLOW EFFECT */}
         <div className="category-ambient-glow" />
-
-        {/* SPOTLIGHT BEAM */}
         <div className="category-spotlight-beam" />
 
-        {/* LUXURY GOLD MOLDING BOUNDS */}
         <div className="category-luxury-edge">
           <div className="category-canvas-container">
             {image ? (
@@ -56,14 +46,12 @@ export default function ArtworkCard({
           </div>
         </div>
 
-        {/* SYSTEM SHADOW PLANE */}
         <div className="category-floor-shadow" />
       </div>
 
-      {/* MUSEUM-GRADE CLEAN TITLE BLOCK */}
       <div className="category-curatorial-details">
         <h3 className="category-artwork-title">{t(title)}</h3>
       </div>
-    </div>
+    </Link>
   );
 }

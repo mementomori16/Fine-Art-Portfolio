@@ -115,7 +115,7 @@ const NavMobile = () => {
     <header className="header-mobile">
       <nav className="navbarmobile" aria-label="Mobile Navigation">
         <Link href="/" className="mobile-logo" onClick={handleClose}>
-          <img src="/Group 49.1.svg" alt="Logo" className="mobile-logo-img" />
+          <img src="/logo.svg" alt="Ilya Medvedev" className="mobile-logo-img" />
         </Link>
 
         <div className="mobile-right">

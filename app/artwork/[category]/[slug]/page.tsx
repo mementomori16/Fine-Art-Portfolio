@@ -5,6 +5,8 @@ import englishData from "../../../../public/locales/english.json";
 import germanData from "../../../../public/locales/german.json";
 import frenchData from "../../../../public/locales/french.json";
 
+const SITE = "https://ilyamedvedev.com";
+
 type LocaleDict = Record<string, unknown>;
 
 const LOCALE_DICTS: Record<"en" | "de" | "fr", LocaleDict> = {
@@ -13,9 +15,7 @@ const LOCALE_DICTS: Record<"en" | "de" | "fr", LocaleDict> = {
   fr: frenchData as LocaleDict,
 };
 
-// Helper to get translation based on your exact JSON structure across EN / DE / FR
 const getTranslationFromDict = (dict: LocaleDict, key: string): string | undefined => {
-  // We use your exact keys: artwork.oil_02.title
   const keys = key.split(".");
   let current: unknown = dict;
 
@@ -27,7 +27,7 @@ const getTranslationFromDict = (dict: LocaleDict, key: string): string | undefin
     }
   }
 
-  return typeof current === "string" && current.trim().length > 0 ? current : undefined;
+  return typeof current === "string" && current.trim().length > 0 ? current.trim() : undefined;
 };
 
 const getTranslation = (key: string, lang: "en" | "de" | "fr" = "en"): string | undefined => {
@@ -41,10 +41,14 @@ const getTranslation = (key: string, lang: "en" | "de" | "fr" = "en"): string | 
 
 const formatFallbackTitle = (slug: string, id: string): string => {
   const source = slug || id;
-  return source
-    .replace(/[-_]+/g, " ")
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+  return source.replace(/[-_]+/g, " ").replace(/\b\w/g, (char) => char.toUpperCase());
 };
+
+// Обрезка под 1200x630 для соцсетей (только для Cloudinary-ссылок)
+const ogImage = (url: string): string =>
+  url.includes("/upload/")
+    ? url.replace("/upload/", "/upload/c_fill,g_auto,w_1200,h_630,q_auto,f_jpg/")
+    : url;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; category: string }> }) {
   const { slug, category } = await params;
@@ -52,43 +56,35 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!painting) return { title: "Ilya Medvedev" };
 
-  // Use the ID directly (e.g., 'oil_02') to match your JSON
-  const titleEn = getTranslation(`artwork.${painting.id}.title`, "en") || formatFallbackTitle(painting.slug, painting.id);
-  const titleDe = getTranslation(`artwork.${painting.id}.title`, "de");
-  const titleFr = getTranslation(`artwork.${painting.id}.title`, "fr");
-
+  const title = getTranslation(`artwork.${painting.id}.title`, "en") || formatFallbackTitle(painting.slug, painting.id);
   const medium = getTranslation(`artwork.${painting.id}.medium`, "en");
   const size = getTranslation(`artwork.${painting.id}.size`, "en");
   const customDescription = getTranslation(`artwork.${painting.id}.description`, "en");
 
-  const localizedTitles = Array.from(new Set([titleEn, titleDe, titleFr].filter(Boolean)));
-  const siteName = "Ilya Medvedev";
+  const description =
+    customDescription ||
+    [title, medium, size].filter(Boolean).join(", ") + ". Original artwork by Ilya Medvedev, Basel.";
 
-  const metaParts = [
-    localizedTitles.length > 1 ? localizedTitles.join(" / ") : null,
-    customDescription,
-    medium,
-    size,
-    siteName,
-  ].filter(Boolean);
-
-  const description = metaParts.join(" — ");
+  const url = `${SITE}/artwork/${category}/${painting.id}`;
+  const rawImage = painting.images?.large || painting.thumbnail || "";
+  const image = rawImage ? ogImage(rawImage) : "";
 
   return {
-    title: `${titleEn} | ${siteName}`,
+    title: `${title} | Ilya Medvedev`,
     description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${titleEn} | ${siteName}`,
+      title: `${title} | Ilya Medvedev`,
       description,
-      images: [
-        {
-          url: painting.images?.large || painting.thumbnail || "",
-          width: 1200,
-          height: 630,
-          alt: titleEn,
-        },
-      ],
+      url,
       type: "article",
+      images: image ? [{ url: image, width: 1200, height: 630, alt: title }] : [],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} | Ilya Medvedev`,
+      description,
+      images: image ? [image] : [],
     },
   };
 }
@@ -113,7 +109,6 @@ export default async function ArtworkPage({ params }: { params: Promise<{ catego
 
   const optimizedPaintingData = {
     ...painting,
-    // Corrected to match your JSON structure: artwork.oil_02.title
     title,
     medium,
     size,
@@ -125,12 +120,13 @@ export default async function ArtworkPage({ params }: { params: Promise<{ catego
     "@context": "https://schema.org",
     "@type": "VisualArtwork",
     name: title,
+    url: `${SITE}/artwork/${category}/${painting.id}`,
     creator: {
       "@type": "Person",
       name: "Ilya Medvedev",
+      url: `${SITE}/about`,
     },
     ...(medium ? { artMedium: medium } : {}),
-    ...(size ? { size } : {}),
     ...(description ? { description } : {}),
     ...(allImages[0] ? { image: allImages } : {}),
   };
