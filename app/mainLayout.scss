@@ -1,4 +1,5 @@
 // src/layouts/MainLayout.scss
+
 :root {
   --nav-height: 4rem;
 }
@@ -7,6 +8,7 @@ html {
   scroll-padding-top: var(--nav-height);
 }
 
+/* ───────── Общий тёмный фон сайта ───────── */
 .site-bg {
   position: fixed;
   inset: 0;
@@ -34,6 +36,7 @@ body {
   background: transparent !important;
 }
 
+/* ───────── Мобильные касания ───────── */
 * {
   -webkit-tap-highlight-color: transparent;
 }
@@ -57,7 +60,7 @@ button:focus:not(:focus-visible),
 }
 
 /* ───────── Заголовки: антиква ─────────
-   Мелкий текст, меню и подписи под картинами остаются Open Sans.
+   Мелкий текст, меню, подписи под картинами и абзацы остаются Open Sans.
    Чтобы убрать антикву везде, удали этот блок целиком. */
 .category-main-title,
 .home-categories-subtitle,
@@ -74,6 +77,10 @@ button:focus:not(:focus-visible),
   font-weight: 500 !important;
 }
 
-.lead-paragraph {
-  line-height: 1.6;
+/* ───────── Линии под заголовками убраны ───────── */
+.category-main-title::after,
+.home-categories-divider,
+.video-page-line-divider,
+.divider-line {
+  display: none !important;
 }
