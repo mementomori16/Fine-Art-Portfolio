@@ -1,7 +1,7 @@
 @use "../../../app/global.scss" as *;
 
 /* ==========================================================================
-    1. ARTWORK CARD LAYOUT & TRANSITIONS
+1. ARTWORK CARD LAYOUT & TRANSITIONS
 ========================================================================== */
 .artwork-card {
     width: 100%;
@@ -16,68 +16,68 @@
     z-index: 1;
 
     &:hover {
-        transform: translateY(-8px);
+        transform: translateY(-0.45rem);
 
         .category-ambient-glow {
-            opacity: 0.9;
-            transform: scale(1.12);
-            background: radial-gradient(
-                circle,
-                rgba(255, 230, 160, 0.85),
-                rgba(255, 185, 90, 0.45),
-                transparent 75%
-            );
-            filter: blur(4rem);
+            opacity: 0.62;
+            transform: scale(1.08);
         }
 
-        .category-luxury-edge {
-            box-shadow:
-                0 0 0 0.06rem rgba(0, 0, 0, 0.95),
-                0 1.2rem 2.5rem rgba(0, 0, 0, 0.8),
-                0 0 25px rgba(255, 215, 130, 0.2);
-        }
+        // DISABLED FRAME HOVER
+        // .category-luxury-edge {
+        //     box-shadow:
+        //         0 0 0 0.06rem rgba(0, 0, 0, 0.95),
+        //         0 1.2rem 2.5rem rgba(0, 0, 0, 0.8),
+        //         0 0 1.5625rem rgba(255, 215, 130, 0.2);
+        // }
 
         .category-artwork-title {
             color: $color-text-white;
         }
 
         .category-masterpiece-image {
-            transform: scale(1.03);
+            transform: scale(1.025);
         }
     }
 }
 
 /* ==========================================================================
-    2. THE CANVAS IMAGE WRAPPER FRAME (Строго 16:9, как в Categories)
+2. THE CANVAS IMAGE WRAPPER FRAME (16:9)
 ========================================================================== */
 .category-frame-wrapper {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9; // Ровно 16:9, как в компоненте категорий
+    aspect-ratio: 16 / 9;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 /* ==========================================================================
-    3. THE LUXURY GOLD FRAME STRUCT (Точная копия рамы из Categories)
+3. THE LUXURY GOLD FRAME STRUCT (DISABLED)
 ========================================================================== */
 .category-luxury-edge {
     position: relative;
     width: 100%;
     height: 100%;
-    padding: 0.22rem;
-    background: linear-gradient(135deg, #4a3d2c 0%, #261f17 100%);
-    border-radius: 0.1rem;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
     z-index: 2;
     box-sizing: border-box;
-    box-shadow:
-        0 0 0 0.06rem rgba(0, 0, 0, 0.88),
-        0 0.7rem 1.8rem rgba(0, 0, 0, 0.65);
+    box-shadow: none;
     transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Внутренний золотистый кант (индентичен Categories) */
+    // DISABLED FRAME LAYERS:
+    // padding: 0.22rem;
+    // background: linear-gradient(135deg, #4a3d2c 0%, #261f17 100%);
+    // border-radius: 0.1rem;
+    // box-shadow:
+    //     0 0 0 0.06rem rgba(0, 0, 0, 0.88),
+    //     0 0.7rem 1.8rem rgba(0, 0, 0, 0.65);
+
     &::before {
+        display: none;
         content: '';
         position: absolute;
         inset: 0.12rem;
@@ -89,8 +89,8 @@
         pointer-events: none;
     }
 
-    /* Блик на раме */
     &::after {
+        display: none;
         content: '';
         position: absolute;
         inset: 0;
@@ -107,15 +107,16 @@
 }
 
 /* ==========================================================================
-    4. IMAGE EMBEDDING PROFILE
+4. IMAGE EMBEDDING PROFILE
 ========================================================================== */
 .category-canvas-container {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #111;
-    border-radius: 0.06rem;
+    background: #030304;
+    border-radius: 0.0625rem;
+    box-shadow: 0 1.1rem 2.6rem rgba(0, 0, 0, 0.88);
     z-index: 3;
 }
 
@@ -137,63 +138,50 @@
     font-size: $font-size-xxs;
     letter-spacing: 0.1rem;
     text-transform: uppercase;
-    background: #0d0d0d;
+    background: #030304;
 }
 
 /* ==========================================================================
-    5. INTERACTION AMBIENT LIGHTING GLOWS
+5. INTERACTION AMBIENT LIGHTING GLOWS (ПОЗАДИ РАБОТЫ)
 ========================================================================== */
 .category-ambient-glow {
     position: absolute;
-    inset: -25%;
-    opacity: 0.45;
+    inset: -20%;
+    border-radius: 50%;
+    opacity: 0.28;
     background: radial-gradient(
-        circle,
-        rgba(255, 220, 140, 0.65),
-        rgba(255, 180, 90, 0.3),
-        transparent 70%
+        circle at 50% 50%,
+        rgba(235, 205, 155, 0.36) 0%,
+        rgba(195, 165, 115, 0.14) 52%,
+        transparent 74%
     );
-    filter: blur(3.8rem);
+    filter: blur(5.2rem);
     z-index: 0;
     transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: none;
 }
 
 .category-spotlight-beam {
-    position: absolute;
-    top: -12%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 140%;
-    height: 60%;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(255, 235, 180, 0.12),
-        rgba(255, 210, 120, 0.04),
-        transparent 70%
-    );
-    filter: blur(1.8rem);
-    z-index: 1;
-    pointer-events: none;
+    display: none;
 }
 
 .category-floor-shadow {
     position: absolute;
     bottom: -1.4rem;
-    width: 65%;
+    width: 68%;
     height: 1.8rem;
     background: radial-gradient(
         ellipse,
-        rgba(2, 12, 15, 0.85),
-        transparent 72%
+        rgba(0, 0, 0, 0.95),
+        transparent 74%
     );
-    filter: blur(0.6rem);
+    filter: blur(0.75rem);
     z-index: 1;
     pointer-events: none;
 }
 
 /* ==========================================================================
-    6. MUSEUM-GRADE TITLE BLOCK (Фиксированная высота под 2 строки, без плашек-рамок)
+6. MUSEUM-GRADE TITLE BLOCK
 ========================================================================== */
 .category-curatorial-details {
     margin-top: 1.2rem;
@@ -208,13 +196,11 @@
     align-items: center;
 
     .category-artwork-title {
-        // Приглушённый тон: название как музейная этикетка, не соперничает с картиной.
-        // При наведении становится белым (правило в разделе 1)
         color: rgba(226, 216, 216, 0.72);
         font-family: $font-family-base;
         font-weight: $font-weight-light;
         font-size: $font-size-xs;
-        letter-spacing: 0.2em;
+        letter-spacing: 0.2rem;
         text-transform: uppercase;
         margin: 0;
         line-height: 1.4;

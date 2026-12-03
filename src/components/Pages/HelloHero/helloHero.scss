@@ -12,8 +12,6 @@
   isolation: isolate;
 }
 
-/* ───────── Ожидание открытия штор: всё стоит на паузе ───────── */
-
 .helloHeroSection:not([data-ready='true']) {
   .heroLogoMask,
   .heroSubtitle,
@@ -23,10 +21,6 @@
   }
 }
 
-/* ───────── Слайды ───────── */
-
-// Слой отвечает только за прозрачность: никаких transform на большой поверхности.
-// Запас 112% по высоте: те же значения, что в LAYER_SCALE в HelloHero.tsx
 .verticalScanLayer {
   position: absolute;
   top: -6%;
@@ -39,13 +33,11 @@
   z-index: 0;
   pointer-events: none;
 
-  // уходящий слой: остаётся виден и продолжает свою анимацию
   &.leaving {
     opacity: 1;
     z-index: 1;
   }
 
-  // новый слой: проявляется поверх уходящего
   &.active {
     opacity: 1;
     z-index: 2;
@@ -53,14 +45,13 @@
   }
 }
 
-// Картина: размер и позицию задаёт JS (cover считается так же, как у background-size: cover).
-// Одна анимация transform вместо двух вложенных: вдвое меньше нагрузки на GPU.
 .verticalScanImage {
   position: absolute;
   top: 0;
   left: 50%;
   display: block;
-  max-width: none; // глобальный reset img { max-width: 100% } сломал бы размер
+  max-width: none;
+  object-fit: cover;
   transform-origin: center top;
   transform: translate3d(0, var(--ty0, 0px), 0) scale(var(--z0, 1.08));
   user-select: none;
@@ -71,8 +62,6 @@
   animation: heroScan var(--scan-duration, 3.4s) linear forwards;
 }
 
-// Настольные устройства с мышью: слои подготавливаются заранее (там хватает памяти).
-// На телефонах will-change не ставим: именно он давал чёрные плитки
 @media (hover: hover) and (pointer: fine) {
   .verticalScanLayer {
     will-change: opacity;
@@ -83,8 +72,6 @@
   }
 }
 
-// Наезд (--z0 → --z1) и проезд сверху вниз в одном transform.
-// --ty0 / --ty1 считает JS для каждой картины отдельно
 @keyframes heroScan {
   from {
     transform: translate3d(0, var(--ty0, 0px), 0) scale(var(--z0, 1.08));
@@ -94,8 +81,6 @@
   }
 }
 
-// Режим без движения (слабые устройства или motion={false}): остаётся только кроссфейд.
-// Картина стоит посередине своего проезда
 .helloHeroSection[data-motion='off'] {
   .verticalScanLayer.active .verticalScanImage,
   .verticalScanLayer.leaving .verticalScanImage {
@@ -108,9 +93,10 @@
   }
 }
 
-/* ───────── Имя художника ───────── */
-
 .heroOverlay {
+  /* сила затемнения Hero: 0 = нет, 0.6 = было. Поднимай, если имя плохо читается */
+  --shade: 0.25;
+
   position: absolute;
   inset: 0;
   z-index: 10;
@@ -122,8 +108,6 @@
   text-align: center;
   padding: 0 5vw;
 
-  // 1) мягкое затемнение за именем (без краёв, плавно уходит в прозрачность),
-  // 2) виньетка по краям, 3) затемнение верха и низа. Сила всех слоёв умножается на --shade
   background:
     radial-gradient(
       ellipse 55% 30% at 50% 50%,
@@ -151,9 +135,6 @@
   z-index: 1;
 }
 
-// Маска-обёртка: анимируется только она (clip-path + сдвиг).
-// Внутри нет теней и размытий, которые маска могла бы обрезать в прямоугольник.
-// Старт отсчитывается после открытия штор + revealDelay
 .heroLogoMask {
   display: block;
   line-height: 0;
@@ -167,8 +148,6 @@
   display: block;
   width: clamp(220px, 30vw, 440px);
   height: auto;
-
-  // белый логотип с лёгким тёплым оттенком (цвет бумаги в каталогах)
   filter: brightness(0) invert(1) sepia(0.15);
 }
 
@@ -179,15 +158,14 @@
   font-size: clamp(9px, 0.85vw, 12px);
   font-weight: 300;
   letter-spacing: 0.45em;
-  text-indent: 0.45em; // компенсирует хвост letter-spacing, чтобы текст был по центру
+  text-indent: 0.45em;
   text-transform: uppercase;
   color: rgba(244, 239, 230, 0.78);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5); // тень по контуру букв, не прямоугольник
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
   opacity: 0;
   transform: translateY(8px);
   animation: fadeUp 1s ease-out calc(var(--reveal-delay, 0ms) + 1.3s) forwards;
 
-  // тонкая линия отделяет имя от статуса, как на музейных табличках
   &::before {
     content: '';
     display: block;

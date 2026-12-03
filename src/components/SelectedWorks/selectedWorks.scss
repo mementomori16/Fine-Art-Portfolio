@@ -1,0 +1,23 @@
+.home-categories-section.selected-works-section {
+    padding-left: 2rem;
+    padding-right: 2rem;
+
+    @media (max-width: 680px) {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+.selected-works-showcase {
+    width: 100%;
+    margin: 0 auto;
+
+    .home-category-frame-wrap {
+        aspect-ratio: 21 / 9;
+        max-height: 70dvh;
+
+        @media (max-width: 680px) {
+            aspect-ratio: 16 / 9;
+        }
+    }
+}

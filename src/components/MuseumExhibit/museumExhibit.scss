@@ -1,0 +1,156 @@
+@use "../../../app/global.scss" as *;
+
+.museum-exhibit {
+  --exhibit-glow-core: rgba(240, 208, 150, 0.55);
+  --exhibit-glow-mid: rgba(190, 155, 102, 0.22);
+  --exhibit-glow-opacity: 0.32;
+  --exhibit-glow-hover-opacity: 0.85;
+  --exhibit-glow-blur: 2.8rem;
+
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: visible;
+  isolation: isolate;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    .museum-exhibit__back-glow {
+      opacity: var(--exhibit-glow-hover-opacity);
+      transform: scale(1.06);
+    }
+
+    .museum-exhibit__surface {
+      transform: translateY(-0.2rem);
+      box-shadow: 0 1.8rem 3.8rem rgba(0, 0, 0, 0.96);
+    }
+  }
+
+  &:active {
+    .museum-exhibit__back-glow {
+      opacity: 0.95;
+      transform: scale(1.03);
+    }
+  }
+}
+
+/* Ореол позади работы — теперь реально виден и не перекрыт чёрной коробкой */
+.museum-exhibit__back-glow {
+  position: absolute;
+  inset: -7%;
+  border-radius: 12%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--exhibit-glow-opacity);
+  filter: blur(var(--exhibit-glow-blur));
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    var(--exhibit-glow-core) 0%,
+    var(--exhibit-glow-mid) 52%,
+    transparent 76%
+  );
+  transition:
+    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* DISABLED FRAME STYLES:
+.museum-exhibit__frame {
+  position: relative;
+  padding: 0.22rem;
+  background: linear-gradient(135deg, #4a3d2c 0%, #261f17 100%);
+  border-radius: 0.1rem;
+  box-shadow:
+    0 0 0 0.0625rem rgba(0, 0, 0, 0.88),
+    0 0.7rem 1.8rem rgba(0, 0, 0, 0.65);
+}
+*/
+
+.museum-exhibit__surface {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0.0625rem;
+  background: #010102;
+  box-shadow: 0 1.2rem 2.8rem rgba(0, 0, 0, 0.95);
+  transition:
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.museum-exhibit__floor-shadow {
+  position: absolute;
+  bottom: -1.1rem;
+  width: 72%;
+  height: 1.4rem;
+  z-index: 1;
+  pointer-events: none;
+  filter: blur(0.7rem);
+  background: radial-gradient(
+    ellipse,
+    rgba(0, 0, 0, 0.98),
+    transparent 74%
+  );
+}
+
+/* Карточки работ и категорий */
+.museum-exhibit--card,
+.museum-exhibit--category {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+
+  &:hover {
+    transform: translateY(-0.35rem);
+  }
+}
+
+.museum-exhibit--category {
+  --exhibit-glow-opacity: 0.34;
+  --exhibit-glow-hover-opacity: 0.88;
+  --exhibit-glow-blur: 3rem;
+}
+
+/* Крупный просмотр работы во вьюере */
+.museum-exhibit--viewer {
+  --exhibit-glow-opacity: 0.48;
+  --exhibit-glow-hover-opacity: 0.85;
+  --exhibit-glow-blur: 3.8rem;
+
+  width: 100%;
+  min-height: 55vh;
+  padding: 1.5rem;
+
+  .museum-exhibit__back-glow {
+    inset: -4%;
+  }
+
+  .museum-exhibit__surface {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 90vh;
+    box-shadow: 0 1.8rem 4.2rem rgba(0, 0, 0, 0.96);
+  }
+
+  .museum-exhibit__floor-shadow {
+    bottom: 0.4rem;
+    width: 60%;
+    height: 2rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  .museum-exhibit--viewer {
+    padding: 0.75rem;
+    min-height: 45vh;
+
+    .museum-exhibit__surface {
+      max-height: 78vh;
+    }
+  }
+}

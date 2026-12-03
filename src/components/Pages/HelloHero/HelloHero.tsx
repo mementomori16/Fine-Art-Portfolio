@@ -78,7 +78,7 @@ export default function HelloHero({
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
-  // пропорции (ширина / высота) уже загруженных и декодированных картинок
+  // ИЗМЕНЕНО: пропорции хранятся по реальному адресу картинки (srcs[i]), а не по оригиналу
   const [ratios, setRatios] = useState<Record<string, number>>({});
   // размер слоя в px: нужен, чтобы посчитать cover и величину проезда
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
@@ -138,10 +138,10 @@ export default function HelloHero({
     let cancelled = false;
 
     const load = async (i: number) => {
-      const original = list[i];
+      const key = srcs[i]; // ИЗМЕНЕНО: ключ = реальный адрес
       const img = new Image();
       img.decoding = 'async';
-      img.src = srcs[i];
+      img.src = key;
       keepAliveRef.current.push(img);
 
       const decoded =
@@ -163,9 +163,9 @@ export default function HelloHero({
       }
 
       if (cancelled || !img.naturalWidth || !img.naturalHeight) return;
-      readyRef.current.add(original);
+      readyRef.current.add(key); // ИЗМЕНЕНО
       const ratio = img.naturalWidth / img.naturalHeight;
-      setRatios((prev) => (prev[original] ? prev : { ...prev, [original]: ratio }));
+      setRatios((prev) => (prev[key] ? prev : { ...prev, [key]: ratio })); // ИЗМЕНЕНО
     };
 
     const run = async () => {
@@ -213,7 +213,7 @@ export default function HelloHero({
     const pickNext = (): number | null => {
       for (let step = 1; step < list.length; step++) {
         const idx = (currentRef.current + step) % list.length;
-        if (readyRef.current.has(list[idx])) return idx;
+        if (readyRef.current.has(srcs[idx])) return idx; // ИЗМЕНЕНО
       }
       return null;
     };
@@ -244,13 +244,13 @@ export default function HelloHero({
       clearTimeout(timer);
       clearTimeout(fallback);
     };
-  }, [start, list, slideDuration, fadeDuration]);
+  }, [start, list, srcs, slideDuration, fadeDuration]); // ИЗМЕНЕНО: добавлен srcs
 
   // Какая картинка будет следующей: её слой монтируем заранее (с opacity 0), чтобы смена шла без «вспышки»
   let nextIndex: number | null = null;
   for (let step = 1; step < list.length; step++) {
     const idx = (currentIndex + step) % list.length;
-    if (ratios[list[idx]]) {
+    if (ratios[srcs[idx]]) { // ИЗМЕНЕНО
       nextIndex = idx;
       break;
     }
@@ -285,7 +285,7 @@ export default function HelloHero({
       }
     >
       {list.map((url, idx) => {
-        const ratio = ratios[url];
+        const ratio = ratios[srcs[idx]]; // ИЗМЕНЕНО
         const isActive = idx === currentIndex;
         const isLeaving = idx === prevIndex && !isActive;
         const isNext = idx === nextIndex;

@@ -1,24 +1,45 @@
 @use "sass:color";
 @use '../../../app/global' as *;
 
-$header-mobile-height: calc(2rem + 2 * #{$space-sm});
-
 .header-mobile {
   position: sticky;
   top: 0;
   width: 100%;
-  background-color: $color-navbar;
-  padding: $space-sm $space-lg;
+  height: var(--nav-height, 4rem);
+  display: flex;
+  align-items: center;
+  background-color: rgba(5, 5, 5, 0.82);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  padding: 0 $space-lg;
   z-index: 1000;
-  box-shadow: $shadow-sm;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   box-sizing: border-box;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.35s ease;
+
+  &.is-hidden {
+    transform: translateY(-100%);
+  }
+
+  /* на самом верху: полностью прозрачный, без тени */
+  &.is-top {
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  /* на Home навбар лежит поверх Hero, а не сдвигает его вниз */
+  &.is-overlay {
+    margin-bottom: calc(-1 * var(--nav-height, 4rem));
+  }
 }
 
 .navbarmobile {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
   max-width: 1400px;
   margin: 0 auto;
 
@@ -83,14 +104,14 @@ $header-mobile-height: calc(2rem + 2 * #{$space-sm});
       position: absolute;
       top: 110%;
       right: 0;
-      background-color: #1a1a1a;
+      background-color: #0a0a0a;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 4px;
       padding: 0.25rem 0;
       margin: 0;
       list-style: none;
       min-width: 4.5rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
       z-index: 1020;
 
       .lang-option {
@@ -136,8 +157,8 @@ $header-mobile-height: calc(2rem + 2 * #{$space-sm});
   left: 0;
   transform: translateX(-100%);
   top: 100%;
-  height: calc(100vh - #{$header-mobile-height});
-  background-color: $color-navbar;
+  height: calc(100vh - var(--nav-height, 4rem));
+  background-color: #070707;
   padding: $space-xl $space-lg;
   display: flex;
   flex-direction: column;
@@ -174,7 +195,7 @@ $header-mobile-height: calc(2rem + 2 * #{$space-sm});
 
   @media (min-width: 600px) {
     width: 60vw;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   @media (min-width: 1200px) {
@@ -319,4 +340,21 @@ $header-mobile-height: calc(2rem + 2 * #{$space-sm});
       }
     }
   }
+}
+
+.mobile-menu-bottom {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.mobile-menu-mark {
+  height: 1.75rem;
+  width: auto;
+  opacity: 0.28;
+  object-fit: contain;
 }

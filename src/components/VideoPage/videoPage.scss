@@ -1,41 +1,30 @@
 @use "../../../app/global.scss" as *;
 
-/* ==========================================================================
-   1. SECTION CONTAINER (Transparent for Homepage integration)
-   ========================================================================== */
 .video-page-section {
-    padding: 0 2rem 5rem 2rem; // Убран верхний padding (было 3rem), чтобы убрать гэп сверху
+    padding: 0 2rem 5rem 2rem;
     width: 100%;
     box-sizing: border-box;
     background: transparent;
-
-    // Свечение не должно обрезаться сверху и снизу: именно срез давал «полосу» на стыке с главной.
-    // По горизонтали обрезаем (clip), чтобы не появилась прокрутка страницы
     overflow-x: clip;
     overflow-y: visible;
 
-    // Старые браузеры без overflow: clip: безопасный вариант (свечение у краёв секции может срезаться)
     @supports not (overflow: clip) {
         overflow-x: hidden;
     }
 
-    // Если это отдельная страница — возвращаем полноценные отступы и темный фон
     &.video-page-standalone {
-        background: #0b0f12;
+        background: transparent;
         min-height: 100vh;
-        width: 100vw;
+        width: 100%;
         position: relative;
         padding: 3rem 2rem 5rem 2rem;
     }
 }
 
-/* ==========================================================================
-   2. HEADER BLOCK
-   ========================================================================== */
 .video-page-header {
     position: relative;
-    z-index: 2; // выше свечения карточек, чтобы оно не подкрашивало заголовок
-    padding-top: 0; // Обнулено, чтобы заголовок не отталкивался от верха секции
+    z-index: 2;
+    padding-top: 0;
     margin-bottom: 3.5rem;
     text-align: center;
     display: flex;
@@ -58,12 +47,12 @@
     .video-page-line-divider {
         width: 40px;
         height: 1px;
-        background: rgba(255, 235, 180, 0.45);
+        background: rgba(255, 255, 255, 0.25);
         margin-bottom: $space-md;
     }
 
     .video-page-subtitle {
-        color: rgba(215, 235, 240, 0.75);
+        color: rgba(215, 225, 230, 0.6);
         font-family: $font-family-base;
         font-weight: $font-weight-light;
         font-size: 0.72rem;
@@ -73,9 +62,6 @@
     }
 }
 
-/* ==========================================================================
-   3. LIST CONTAINER (Grid / Row Layout for Desktop)
-   ========================================================================== */
 .video-page-list-container {
     display: flex;
     flex-direction: row;
@@ -87,9 +73,6 @@
     margin: 0 auto;
 }
 
-/* ==========================================================================
-   4. SHOWCASE CONTAINER & MUSEUM CARD
-   ========================================================================== */
 .video-page-showcase-container {
     flex: 1 1 520px;
     max-width: 650px;
@@ -104,36 +87,16 @@
     align-items: center;
     width: 100%;
     position: relative;
-    transform-style: preserve-3d;
     z-index: 1;
 
-    // Дополнительное свечение ::before убрано: оно дублировало ambient-glow и давало «полосу» на стыке.
-    // Эффект наведения такой же, как у карточек в Categories (artworkCard.scss)
     &:hover {
         .video-page-ambient-glow {
-            opacity: 0.9;
-            transform: scale(1.12);
-            background: radial-gradient(
-                circle,
-                rgba(255, 230, 160, 0.85),
-                rgba(255, 185, 90, 0.45),
-                transparent 75%
-            );
-            filter: blur(4rem);
-        }
-
-        .video-page-luxury-edge {
-            box-shadow:
-                0 0 0 0.06rem rgba(0, 0, 0, 0.95),
-                0 1.2rem 2.5rem rgba(0, 0, 0, 0.8),
-                0 0 25px rgba(255, 215, 130, 0.2);
+            opacity: 0.6;
+            transform: scale(1.08);
         }
     }
 }
 
-/* ==========================================================================
-   5. FRAME WRAPPER & 16:9 ASPECT RATIO
-   ========================================================================== */
 .video-page-frame-wrapper {
     position: relative;
     width: 100%;
@@ -143,61 +106,21 @@
     justify-content: center;
 }
 
-/* ==========================================================================
-   6. LUXURY THIN GOLD FRAME
-   ========================================================================== */
+/* рамки нет: только тень */
 .video-page-luxury-edge {
     position: relative;
     width: 100%;
     height: 100%;
-    padding: 0.22rem;
-    background: linear-gradient(135deg, #4a3d2c 0%, #261f17 100%);
-    border-radius: 0.1rem;
     z-index: 2;
-    box-sizing: border-box;
-    box-shadow:
-        0 0 0 0.06rem rgba(0, 0, 0, 0.88),
-        0 0.7rem 1.8rem rgba(0, 0, 0, 0.65);
-    transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-
-    &::before {
-        content: '';
-        position: absolute;
-        inset: 0.12rem;
-        border-radius: 0.06rem;
-        box-shadow:
-            inset 0 0 0 0.06rem rgba(212, 175, 55, 0.35),
-            inset 0 0.3rem 0.5rem rgba(0, 0, 0, 0.4);
-        z-index: 4;
-        pointer-events: none;
-    }
-
-    &::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-            125deg,
-            rgba(255, 255, 255, 0.14),
-            rgba(255, 255, 255, 0.04),
-            transparent 45%
-        );
-        opacity: 0.4;
-        z-index: 5;
-        pointer-events: none;
-    }
+    box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.7);
 }
 
-/* ==========================================================================
-   7. VIDEO CANVAS & IFRAME
-   ========================================================================== */
 .video-page-canvas-container {
     position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: $color-text-dark3;
-    border-radius: 0.06rem;
+    background: #0a0a0a;
     z-index: 3;
 }
 
@@ -208,41 +131,24 @@
     display: block;
 }
 
-/* ==========================================================================
-   8. AMBIENT LIGHTING & FLOOR SHADOW
-   ========================================================================== */
 .video-page-ambient-glow {
     position: absolute;
     inset: -25%;
-    opacity: 0.45;
+    opacity: 0.16;
     background: radial-gradient(
         circle,
-        rgba(255, 220, 140, 0.65),
-        rgba(255, 180, 90, 0.3),
+        rgba(255, 220, 140, 0.6),
+        rgba(255, 180, 90, 0.25),
         transparent 70%
     );
     filter: blur(3.8rem);
     z-index: 0;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: none;
 }
 
 .video-page-spotlight-beam {
-    position: absolute;
-    top: -12%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 140%;
-    height: 60%;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(255, 235, 180, 0.12),
-        rgba(255, 210, 120, 0.04),
-        transparent 70%
-    );
-    filter: blur(1.8rem);
-    z-index: 1;
-    pointer-events: none;
+    display: none;
 }
 
 .video-page-floor-shadow {
@@ -250,19 +156,12 @@
     bottom: -1.4rem;
     width: 65%;
     height: 1.8rem;
-    background: radial-gradient(
-        ellipse,
-        rgba(2, 12, 15, 0.85),
-        transparent 72%
-    );
+    background: radial-gradient(ellipse, rgba(0, 0, 0, 0.85), transparent 72%);
     filter: blur(0.6rem);
     z-index: 1;
     pointer-events: none;
 }
 
-/* ==========================================================================
-   9. RESPONSIVITY
-   ========================================================================== */
 @media (max-width: 68rem) {
     .video-page-header {
         padding-top: 0;

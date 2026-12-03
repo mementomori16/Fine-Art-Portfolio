@@ -1,4 +1,26 @@
 // src/layouts/MainLayout.scss
+:root {
+  --nav-height: 4rem;
+}
+
+html {
+  scroll-padding-top: var(--nav-height);
+}
+
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(255, 225, 160, 0.05) 0%, transparent 70%),
+    radial-gradient(circle at 50% 30vh, #0b0b0b 0%, #050505 65%, #000000 100%);
+}
+
+body {
+  overflow-x: clip !important;
+}
+
 .app-container {
   display: flex;
   flex-direction: column;
@@ -12,17 +34,10 @@
   background: transparent !important;
 }
 
-/* ==========================================================================
-   MOBILE TAP RESET
-   Убирает синюю подсветку касания (Chrome/Android, Safari/iOS).
-   На десктопе её нет, поэтому там ничего не меняется.
-========================================================================== */
 * {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Кликабельные элементы: без задержки нажатия и зума двойным тапом,
-   без выделения текста при долгом нажатии */
 a,
 button,
 [role="button"],
@@ -34,11 +49,31 @@ button,
   user-select: none;
 }
 
-/* Рамка фокуса остаётся только для управления с клавиатуры.
-   После касания пальцем или клика мышью она не показывается */
 a:focus:not(:focus-visible),
 button:focus:not(:focus-visible),
 [role="button"]:focus:not(:focus-visible),
 .artwork-card:focus:not(:focus-visible) {
   outline: none;
+}
+
+/* ───────── Заголовки: антиква ─────────
+   Мелкий текст, меню и подписи под картинами остаются Open Sans.
+   Чтобы убрать антикву везде, удали этот блок целиком. */
+.category-main-title,
+.home-categories-subtitle,
+.video-page-title,
+.year-section-heading,
+.bio-section h2,
+.info-header h1 {
+  font-family: var(--font-display), Georgia, 'Times New Roman', serif !important;
+  font-weight: 400 !important;
+  font-size-adjust: 0.5;
+}
+
+.bio-section h2 {
+  font-weight: 500 !important;
+}
+
+.lead-paragraph {
+  line-height: 1.6;
 }

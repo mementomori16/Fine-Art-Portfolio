@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
@@ -14,14 +14,26 @@ interface ArtworkCardProps {
   index?: number;
 }
 
+// Ручная точка фокуса для отдельных картин: "x% y%".
+// Пример: oil_08: "50% 15%" (лицо высоко), drw_21: "30% 40%".
+const FOCUS: Record<string, string> = {
+  // oil_08: "50% 15%",
+};
+
+// Вертикальные картины в рамке 16:9 привязываем к верху: голова обычно в верхней трети
+const PORTRAIT_FOCUS = "center 22%";
+
 export default function ArtworkCard({
   id,
   category,
   image,
   title,
-  index = 99, // было 0: из-за этого priority включался у всех карточек
+  index = 99,
 }: ArtworkCardProps) {
   const { t } = useTranslation();
+  const [autoFocus, setAutoFocus] = useState("center center");
+
+  const objectPosition = FOCUS[String(id)] ?? autoFocus;
 
   return (
     <Link href={`/artwork/${category}/${id}`} className="artwork-card">
@@ -38,7 +50,14 @@ export default function ArtworkCard({
                 fill
                 sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 320px"
                 className="category-masterpiece-image"
+                style={{ objectPosition }}
                 priority={index < 3}
+                onLoad={(e) => {
+                  const img = e.currentTarget;
+                  if (img.naturalHeight > img.naturalWidth * 1.1) {
+                    setAutoFocus(PORTRAIT_FOCUS);
+                  }
+                }}
               />
             ) : (
               <div className="artwork-missing-canvas">{t("common.missingImage", "Canvas Missing")}</div>

@@ -1,7 +1,6 @@
 // src/app/global.scss
 
 @use "sass:color";
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
 
 // 1. COLOR PALETTE
 // ----------------------------------------------------
@@ -63,7 +62,8 @@ $color-button-blue-2: rgb(50, 49, 49);
 
 // 2. TYPOGRAPHY
 // ----------------------------------------------------
-$font-family-base: 'Open Sans', sans-serif;
+// --font-base задаётся в app/layout.tsx через next/font
+$font-family-base: var(--font-base), 'Helvetica Neue', Arial, sans-serif;
 $font-size-base: 1rem;
 $font-size-h1: 3.5rem;
 $font-size-h2: 2.5rem;
@@ -231,8 +231,8 @@ html {
     width: 100%;
     overflow-x: hidden; 
 
-    height: 100%;                // ✅ FIX
-    background: transparent;     // ✅ FIX
+    height: 100%;
+    background: transparent;
 }
 
 body {
@@ -241,7 +241,7 @@ body {
     line-height: 1.6;
     color: $color-text-white;
 
-    background: transparent;     // ✅ FIX (this was breaking your gradient)
+    background: transparent;
 
     margin: 0;
     padding: 0;
@@ -251,6 +251,14 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
+}
+
+// Кнопки и поля ввода по умолчанию не наследуют шрифт страницы
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
 }
 
 .app-container {

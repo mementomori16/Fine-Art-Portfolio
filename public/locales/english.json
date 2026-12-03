@@ -10,6 +10,11 @@
     }
   },
 
+  "selected": {
+  "title": "Selected Works",
+  "works": "works"
+},
+
   "categories": {
     "subtitle": "Paintings by Technique",
     "oil_paintings": "Oil",
@@ -41,17 +46,17 @@
     "viewGallery": "View Gallery"
   },
   "welcomehero": {
-    "royalGore": { "title": "Nude on Chair", "medium": "Oil on canvas, 80 x 120 cm" },
-    "portraitStudy": { "title": "Chikatillo", "medium": "Oil on canvas 144 x 160 cm" },
+    "royalGore": { "title": "Nude, Comfortable on the Chair", "medium": "Oil on canvas, 80 x 120 cm" },
+    "portraitStudy": { "title": "Chikatilo", "medium": "Oil on canvas 144 x 160 cm" },
     "vanitas": { "title": "Male and Female Skulls", "medium": "Oil on canvas 120 x 60 cm" },
     "compositionIV": { "title": "Portrait of Tereza", "medium": "Oil on canvas, 55 x 65 cm" },
     "varnishedStudy": { "title": "Disfigured", "medium": "Oil on canvas, 40 x 50 cm" },
     "lenaScanned": { "title": "Tattooed Nude on Sofa", "medium": "Oil Pastels on Paper, 21 x 29 cm" },
     "autopsia": { "title": "Autopsy of Committed Suicide young Woman", "medium": "Oil on canvas 65 x 45 cm" },
-    "imgp0914": { "title": "Virgin and the Child", "medium": "Egg Tempera and 24K Gold Leafs on primed Wood Panel, 20 x 30 x 3 cm" }
+    "imgp0914": { "title": "Virgin and the Child", "medium": "Egg Tempera and 24K Gold Leaf on primed Wood Panel, 20 x 30 x 3 cm" }
   },
   "video": {
-    "title": "painting process video",
+    "title": "Painting Process Video",
     "subtitle": "Watch Video",
     "artworkTitle": "Fine Art Technique & Studio Practice",
     "curatorialMeta": "Demonstration & Oil Painting Workflow"
@@ -66,14 +71,14 @@
 
     "oil_02": { "title": "Male and Female Skulls", "medium": "Oil on Canvas", "size": "120 x 60 cm" },
     "oil_03": { "title": "Autopsy of Committed Suicide young Woman", "medium": "Oil on Canvas", "size": "65 x 45 cm" },
-    "oil_04": { "title": "Bare Back — Intimate Portrait of Alla", "medium": "Oil on Canvas", "size": "80 x 120 cm" },
+    "oil_04": { "title": "Intimate Portrait of Alla", "medium": "Oil on Canvas", "size": "80 x 120 cm" },
     "oil_06": { "title": "The Dance", "medium": "Oil on Canvas", "size": "111 x 200 cm" },
     "oil_07": { "title": "Disfigured", "medium": "Oil on Canvas", "size": "40 x 50 cm" },
-    "oil_08": { "title": "Portrait of Tereza", "medium": "Oil on Canvas", "size": "60 x 70 cm" },
+    "oil_08": { "title": "In Her Own Thoughts", "medium": "Oil on Canvas", "size": "60 x 70 cm" },
     "oil_09": { "title": "Ed Gein appear as Female", "medium": "Oil on Canvas", "size": "75 x 100 cm" },
     "oil_11": { "title": "Portrait of Drowned Woman", "medium": "Oil on Canvas", "size": "40 x 50 cm" },
-    "oil_12": { "title": "Nude on Chair", "medium": "Oil on Canvas", "size": "80 x 100 cm" },
-    "oil_13": { "title": "Serial Killer Chikatilo Murdering Lubov Zueva", "medium": "Oil on Canvas", "size": "160 x 144 cm" },
+    "oil_12": { "title": "Nude, Comfortable on the Chair", "medium": "Oil on Canvas", "size": "80 x 100 cm" },
+    "oil_13": { "title": "Andrey Chikatilo Murdering Lubov Zueva", "medium": "Oil on Canvas", "size": "160 x 144 cm" },
     "oil_14": { "title": "Vladimir Lenin", "medium": "Oil on Canvas", "size": "39 x 45 cm" },
     "oil_15": { "title": "February Afternoon in Kleinbasel", "medium": "Oil on Canvas", "size": "47 x 65 cm" },
     "oil_16": { "title": "Claraplatz in Basel", "medium": "Oil on Paper", "size": "29.7 x 42 cm" },
@@ -86,7 +91,7 @@
     "drw_06": { "title": "Portrait of Dorkas", "medium": "Soft Pastels on Cardboard", "size": "21 x 29.7 cm" },
     "drw_07": { "title": "Portrait of Joe Pesci", "medium": "Soft Pastels on colored Paper", "size": "29.7 x 42 cm" },
     "drw_08": { "title": "Portrait of Alla", "medium": "Graphite on Paper", "size": "29.7 x 42 cm" },
-    "drw_09": { "title": "E.T", "medium": "Mixed media on Cardboard", "size": "21 x 29.7 cm" },
+    "drw_09": { "title": "E.T.", "medium": "Mixed media on Cardboard", "size": "21 x 29.7 cm" },
     "drw_10": { "title": "Intimate Portrait on the Bed", "medium": "Graphite on Paper", "size": "21 x 29.7 cm" },
     "drw_11": { "title": "Sea View in Spain", "medium": "Oil Pastels on Paper", "size": "21 x 29.7 cm" },
     "drw_12": { "title": "Portrait of girl from Brazil", "medium": "Graphite on Paper", "size": "21 x 29.7 cm" },
@@ -111,7 +116,7 @@
     "drw_31": { "title": "Lion Cub", "medium": "Mixed media on Paper", "size": "21 x 29.7 cm" },
     "drw_32": { "title": "Portrait of Groben in Barcelona", "medium": "Oil Pastels and Markers on Paper", "size": "21 x 29.7 cm" },
     "drw_33": { "title": "Nude in the Nature", "medium": "Oil Pastels and Markers on Paper", "size": "29.7 x 42 cm" },
-    "drw_34": { "title": "Batt, Anus and Long Penis", "medium": "Oil Pastels and Markers on Paper", "size": "21 x 29.7 cm" },
+    "drw_34": { "title": "Butt, Anus and Long Penis", "medium": "Oil Pastels and Markers on Paper", "size": "21 x 29.7 cm" },
     "drw_35": { "title": "Spontaneous sketch in Birsfelden", "medium": "Graphite on Paper", "size": "29.7 x 42 cm" },
     "drw_36": { "title": "Anna from Russia with Two-Colored Eyes", "medium": "Oil Pastels on Paper", "size": "21 x 29.7 cm" },
     "drw_37": { "title": "Atomium", "medium": "Oil Pastels on Paper", "size": "21 x 29.7 cm" },
@@ -123,7 +128,7 @@
     "drw_43": { "title": "Street Punk from Leipzig", "medium": "Graphite on Paper", "size": "21 x 29.7 cm" },
     "drw_44": { "title": "Intimate Portrait of Katya", "medium": "Graphite on Paper", "size": "29.7 x 42 cm" },
 
-    "wat_01": { "title": "Nude on Sofa with a Skull", "medium": "Aquarelle on Cotton Paper", "size": "36 x 26 cm" },
+    "wat_01": { "title": "Fleetingness", "medium": "Aquarelle on Cotton Paper", "size": "36 x 26 cm" },
     "wat_02": { "title": "Pregnant Nude by the Sea Rocks", "medium": "Aquarelle on Cotton Paper", "size": "38 x 56 cm" },
     "wat_03": { "title": "Nude with Male and Female Skulls", "medium": "Aquarelle on Cotton Paper", "size": "48 x 75 cm" },
     "wat_04": { "title": "St. Goespel Peters House in Jaffa Port", "medium": "Aquarelle on Cotton Paper", "size": "30 x 45 cm" },
@@ -139,11 +144,11 @@
     "wat_14": { "title": "The Pond of Petite Camargue Alsacienne in France", "medium": "Acrylic on Paper", "size": "21 x 29.7 cm" },
     "wat_15": { "title": "Midday at Barfüsserplatz, Basel", "medium": "Acrylic on Paper", "size": "21 x 29.7 cm" },
     "wat_16": { "title": "Old Door", "medium": "Acrylic on Paper", "size": "21 x 29.7 cm" },
-    "wat_17": { "title": "Outdoor-Sex in Tel-Aviv", "medium": "Aquarelle on Paper", "size": "21 x 29.7 cm" },
+    "wat_17": { "title": "Outdoor-Sex in Tel-Aviv Neve Tsedek garden", "medium": "Aquarelle on Paper", "size": "21 x 29.7 cm" },
     "wat_18": { "title": "Caesarea", "medium": "Aquarelle on Cotton Paper", "size": "29 x 42 cm" },
 
-    "oth_01": { "title": "Christ Pantocrator", "medium": "Egg Tempera and 24K Gold Leafs on primed Wood Panel", "size": "30 x 40 x 3 cm" },
-    "oth_02": { "title": "Virgin and the Child", "medium": "Egg Tempera and 24K Gold Leafs on primed Wood Panel", "size": "20 x 30 x 3 cm" },
+    "oth_01": { "title": "Christ Pantocrator", "medium": "Egg Tempera and 24K Gold Leaf on primed Wood Panel", "size": "30 x 40 x 3 cm" },
+    "oth_02": { "title": "Virgin and the Child", "medium": "Egg Tempera and 24K Gold Leaf on primed Wood Panel", "size": "20 x 30 x 3 cm" },
     "oth_03": { "title": "Sleeping Hermaphroditus", "medium": "Egg Tempera on primed antique Roman Marble", "size": "9 x 7 x 1.5 cm" },
     "oth_04": { "title": "Presentation of Jesus at the Temple", "medium": "Egg Tempera on primed Wood Panel", "size": "47 x 57 x 3.5 cm" },
     "oth_05": { "title": "Lely Venus", "medium": "Egg Tempera on primed antique Roman Marble", "size": "8 x 15 x 3.5 cm" },
@@ -151,7 +156,7 @@
     "oth_07": { "title": "Gorgon Medusa", "medium": "Egg Tempera on primed antique Roman Marble", "size": "4.5 x 5.5 x 2.3 cm" },
     "oth_08": { "title": "Angel of God", "medium": "Egg Tempera on primed Stone", "size": "11 x 14 x 5 cm" },
     "oth_09": { "title": "Prophet Moses", "medium": "Egg Tempera on primed Wood Panel", "size": "36 x 46 x 2 cm" },
-    "oth_10": { "title": "Unknown Saint. Artificial Aged Icon", "medium": "Egg Tempera and 24K Gold Leafs on primed Wood Panel", "size": "14.6 x 20.3 x 2 cm" },
+    "oth_10": { "title": "Unknown Saint. Artificial Aged Icon", "medium": "Egg Tempera and 24K Gold Leaf on primed Wood Panel", "size": "14.6 x 20.3 x 2 cm" },
 
     "psy_01": { "title": "McDonald's Meal in Moscow, Pushkin Square", "medium": "Oil on Canvas", "size": "145 x 191 cm" },
     "psy_02": { "title": "Cold World", "medium": "Oil on Canvas", "size": "70.5 x 104.5 cm" },
@@ -165,34 +170,73 @@
 
   "about": {
     "title": "About",
-    "bioParagraph": "Ilya Medvedev (born 1981) is a Swiss-based contemporary artist and educator whose multidisciplinary practice spans large-scale oil painting, drawing, photography, and site-specific installations. Currently living and working in Basel, Switzerland, Medvedev constructs a raw visual universe that navigates human anatomy, classical traditions, and the psychological realities of the human condition.",
+    "bioParagraph": "Ilya Medvedev, born in 1981, is a contemporary artist and educator whose multidisciplinary practice spans large-scale oil painting, drawing, photography, and site-specific installations. Currently living and working in Basel, Switzerland, Medvedev builds a raw visual universe across human anatomy, classical traditions, and the psychological realities of the human condition.",
     "section1Title": "Early Origins & Theatrical Roots",
     "section1Text1": "The foundations of the artistic drive trace back to intense childhood encounters with visual staging and classical form around the age of six. Growing up as the child of a prominent puppet theater director at the Tashkent Puppet Theater, Medvedev spent formative years immersed in an environment of dramatic storytelling, closed rehearsals, and the physical fabrication of figures.",
     "section1Text2": "Simultaneously, early private creative impulses were sparked by influential books kept in the family home. Medvedev began obsessively copying classical compositions from a book of Rembrandt prints, finding a favorite, recurring motif in the intense imagery of the crucifixion. This was paired with a fascination for raw physical form, driven by sketching nude anatomical plates from a medical textbook, alongside copying the dramatic, textured prehistoric oil paintings of Czech illustrator Zdeněk Burian. These early aesthetic pillars fused a lifelong interest in classical gravity, raw anatomy, and deliberate visual staging.",
     "section2Title": "Studio Methodology & The Staged Prototype",
-    "section2Text": "Medvedev's mature studio practice operates at the intersection of performance and composition, relying on a process known in contemporary art as working from constructed photographic references. Within the studio, the artist orchestrates complex physical installations using live models, anatomical human skulls, curated still-life elements, and specific props—a process that directly mirrors a childhood familiarity with theatrical assembly. These meticulously staged scenes are documented through precise photography, serving as the definitive visual prototype. Medvedev then translates these captured photographic references onto the final canvas, balancing highly stylized theatrical layouts with a cold, precise execution.",
+    "section2Text": "Medvedev's mature studio practice operates at the intersection of performance and composition, relying on a process known in contemporary art as working from constructed photographic references. Within the studio, Medvedev orchestrates complex physical installations using live models, anatomical human skulls, curated still-life elements, and specific props—a process that directly mirrors a childhood familiarity with theatrical assembly. These meticulously staged scenes are documented through precise photography, serving as the definitive visual prototype. Medvedev then translates these captured photographic references onto the final canvas, balancing highly stylized theatrical layouts with a cold, precise execution.",
     "section3Title": "Spontaneous Public Observation",
     "section3Text": "In direct contrast to the controlled space of the studio, live session drawing serves as a vital, spontaneous pillar of the practice. Medvedev steps out of the traditional workspace to draw in real time within dynamic public environments, including city streets, parks, beaches, and crowded venues. These public sessions prioritize the raw immediacy of the moment. Drawing directly from life establishes an unfiltered, visceral contact with the subject's unique personality. The energetic connection forged between the artist and the individual in that exact window becomes the core meaning of the artwork, capturing fleeting psychological realities that cannot be simulated through secondary or artificial reference material.",
     "section4Title": "Academic Background & Stylistic Evolution",
-    "section4Text1": "The technical command and theoretical depth behind this practice were refined through a rigorous, multi-tiered academic path. Medvedev's formal training began with a comprehensive specialization in Byzantine Iconography Painting at the Jerusalem Greek Orthodox Patriarchate, providing a foundational mastery of traditional technical media, precision, and historical glazing techniques. This classical discipline was subsequently expanded into contemporary academic contexts, earning a Bachelor of Education in Fine Arts (B.Ed. FA) from the Beit Berl Art Academy in Kfar Saba, followed by a Master of Fine Arts (MFA) from the prestigious Bezalel Academy of Arts and Design in Jerusalem.",
-    "section4Text2": "Throughout this academic journey and a subsequent five-year period working as a professional tattoo artist, Medvedev's vocabulary continuously evolved. The artist engaged deeply with the deliberately crude, rule-breaking aesthetics of the 'Bad Painting' movement, utilizing raw, expressive brushwork to challenge conventional academic standards, while further sharpening a precise, graphic sensitivity to human anatomy.",
-    "section4Text3": "The contemporary practice synthesizes these parallel paths into a profound Psychological Realism. The imagery confronts visceral territories across recurring series focused on the grotesque, the anatomy of autopsies, nude portraiture, and modern interpretations of the memento mori. This visual output operates at the definitive intersection of classical reverence and contemporary edge, drawing structural cues from the Old Masters and horror cinema, while being driven by diverse sonic arrangements spanning classical compositions to underground electronic and heavy music textures.",
-    "section4Text4": "Alongside a prolific studio archive of over one thousand professional works, Medvedev channels this technical and academic heritage into an intensive private educational project, <a href=\"https://profineart.ch\" target=\"_blank\" rel=\"noopener noreferrer\">Profineart Studio Basel</a>, providing specialized fine art mentorship across the Basel region.",
+    "section4Text1": "The technical command and theoretical depth behind this practice were refined through a rigorous, multi-tiered academic path. Formal training began with a comprehensive specialization in Byzantine iconography painting at the Jerusalem Greek Orthodox Patriarchate, providing a foundational mastery of traditional technical media, precision, and historical glazing techniques. This classical discipline was subsequently expanded into contemporary academic contexts, earning a Bachelor of Education in Fine Arts B.Ed.FA from HaMidrasha Faculty of the Arts in Kfar Saba, followed by MFA studies at the Bezalel Academy of Arts and Design.",
+    "section4Text2": "Throughout this academic journey and a subsequent five-year period working as a tattoo artist, Medvedev's vocabulary continuously evolved. Medvedev engaged deeply with the deliberately crude, rule-breaking aesthetics of the 'Bad Painting' movement, utilizing raw, expressive brushwork to challenge conventional academic standards, while further sharpening a precise, graphic sensitivity to human anatomy.",
+    "section4Text3": "The contemporary practice synthesizes these parallel paths into a profound Psychological Realism. The imagery confronts visceral territories across recurring series focused on the grotesque, the anatomy of autopsies, nude portraiture, and modern interpretations of the memento mori. This visual output operates at the intersection of classical reverence and contemporary edge, drawing structural cues from the Old Masters and horror cinema, while being driven by diverse soundscapes spanning classical compositions to underground electronic and heavy music textures.",
+    "section4Text4": "Alongside a studio archive of over one thousand works, Medvedev channels this technical and academic heritage into a private educational project, <a href=\"https://profineart.ch\" target=\"_blank\" rel=\"noopener noreferrer\">ProFineArt Studio Basel</a>, providing specialized fine art mentorship in the Basel region.",
     "exhibitionsTitle": "Selected Exhibitions",
     "viewOnArtfacts": "Track on Artfacts",
     "exhibitionsList": [
       { "year": "2025", "title": "Group: Dreams and Memories", "location": "Meta Space Gallery, London" },
-      { "year": "2013", "title": "Cargo Cult", "location": "Moby Contemporary Art Museum, Bat Yam" },
+      { "year": "2013", "title": "Cargo Cult", "location": "MoBY Contemporary Art Museum, Bat Yam" },
       { "year": "2012", "title": "Bezalel MFA Open Studio", "location": "Bezalel MFA Studios, Tel Aviv" },
-      { "year": "2016", "title": "Group: A Way of Thinking", "location": "Serge Tirosh Contemporary, Jaffa" },
-      { "year": "2011", "title": "Solo: Distorted Idyll", "location": "Serge Tirosh Contemporary, Jaffa" },
-      { "year": "2010", "title": "Solo: Graduation Exhibition", "location": "HaMidrasha - Faculty of the Arts, Kfar Saba" },
-      { "year": "2011", "title": "Group: Rodina", "location": "Hapiramyda Contemporary Center, Haifa" },
+      { "year": "2016", "title": "Group: A Way of Thinking", "location": "Serge Tiroche Contemporary, Jaffa" },
+      { "year": "2011", "title": "Solo: Distorted Idyll", "location": "Serge Tiroche Contemporary, Jaffa" },
+      { "year": "2010", "title": "Solo: Graduation Exhibition", "location": "HaMidrasha – Faculty of the Arts, Kfar Saba" },
+      { "year": "2011", "title": "Group: Rodina", "location": "HaPiramida Contemporary Center, Haifa" },
       { "year": "2012", "title": "Group: Without Money", "location": "Gross Gallery, Tel Aviv" },
       { "year": "2010", "title": "Group: Story Slam", "location": "Kishon Gallery, Tel Aviv" },
-      { "year": "2010", "title": "Wall Art", "location": "Gymnasium Herzeliya, Tel Aviv" }
-    ]
-  },
+      { "year": "2010", "title": "Wall Art", "location": "Gymnasium Herzliya, Tel Aviv" }
+    ],
+    
+  "publicationsTitle": "Publications",
+  "publicationsList": [
+    {
+      "year": "2013",
+      "title": "Cargo Cult, exhibition catalogue",
+      "source": "MoBY Museum of Contemporary Art, Bat Yam (Scribd)",
+      "url": "https://www.scribd.com/document/692968443/MoBY-CargoCult-Catalog"
+    },
+    {
+      "year": "2013",
+      "title": "Cargo Cult, video of the exhibition",
+      "source": "MoBY Museum of Contemporary Art, Bat Yam (YouTube)",
+      "url": "https://www.youtube.com/watch?v=B6RZnMEQ_LM"
+    },
+    {
+      "year": "2013",
+      "title": "Feature on the Cargo Cult exhibition",
+      "source": "National Centre for Contemporary Arts, Russia (NCCA)",
+      "url": "http://www.ncca.ru/mediaitem?filial=2&itemid=11714&listpage=35"
+    },
+    {  "year": "2013",
+      "title": "Cargo Cult. Artists from the Ex-Eastern Block, catalogue in the library collection",
+      "source": "National Centre for Contemporary Arts (NCCA), Moscow",
+      "url": "http://www.ncca.ru/mediaitem?filial=2&itemid=11714&listpage=35"
+    },
+    {
+      "year": "2011",
+      "title": "Idyll Distortion / Distorted Idyll, solo exhibition",
+      "source": "Serge Tiroche Contemporary",
+      "url": "https://sergetiroche.com/exhibitions/31-idyll-distortion-distorted-idyll-by-ilya-medvedev-start-residence/overview/"
+    },
+    {
+      "year": "2010",
+      "title": "Review of the group exhibition Story Slam",
+      "source": "Renana Kishon",
+      "url": "https://renanakishon.wordpress.com/"
+    }
+  ]
+},
 
   "footer": {
     "company": {
@@ -212,7 +256,7 @@
     "payments": {
       "title": "Payments",
       "processedBy": "Securely processed by",
-      "methods": ["Visa", "Mastercard", "Google Pay", "Apple Pay", "Twint", "Klarna"]
+      "methods": ["Visa", "Mastercard", "Google Pay", "Apple Pay", "TWINT", "Klarna"]
     },
     "bottom": {
       "copyright": "© 2012-2026 Ilya Medvedev.",
@@ -229,15 +273,15 @@
     "title": "Legal Information",
     "data_protection": {
       "title": "Data Protection",
-      "content": "In accordance with the Swiss Federal Act on Data Protection (FADP) and the GDPR, we process data exclusively for necessary services. We collect technical data (IP, device type) for security. No marketing tracking is employed."
+      "content": "In accordance with the Swiss Federal Act on Data Protection (FADP) and the GDPR, personal data is processed exclusively for necessary services. Technical data (IP address, device type) is collected for security. No marketing tracking is employed."
     },
     "hosting": {
       "title": "Hosting and Data Location",
-      "content": "This application is hosted on Google Cloud (Firebase) with servers located in Zurich, Switzerland, ensuring your data remains under Swiss jurisdiction."
+      "content": "This application is hosted on Google Cloud (Firebase) with servers located in Zurich, Switzerland, ensuring data remains under Swiss jurisdiction."
     },
     "user_rights": {
       "title": "Your Rights",
-      "content": "You have the right to access, rectify, or erase your personal data at any time. Please use the contact form on this site to exercise these rights."
+      "content": "Users have the right to access, rectify, or erase personal data at any time. Please use the contact form on this site to exercise these rights."
     }
   },
   "terms_of_use": {
@@ -260,4 +304,3 @@
     }
   }
 }
-

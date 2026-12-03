@@ -5,8 +5,8 @@ import '../../src/components/VideoPage/videoPage.scss';
 
 export default function Page() {
   return (
-    <main style={{ background: '#0b0f12', minHeight: '100vh', width: '100%' }}>
+    <div style={{ minHeight: '100vh', width: '100%' }}>
       <VideoPage isStandalone={true} />
-    </main>
+    </div>
   );
 }

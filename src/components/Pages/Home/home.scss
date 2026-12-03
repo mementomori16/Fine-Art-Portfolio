@@ -9,7 +9,7 @@
     }
 
     .container {
-        max-width: 1200px; 
+        max-width: 1200px;
         margin: 0 auto;
         padding: 0 1.5rem;
 
@@ -48,13 +48,13 @@
 
 .course-row-card {
     display: grid;
-    grid-template-columns: 1fr; 
+    grid-template-columns: 1fr;
     gap: $space-xl;
     padding-bottom: $space-xxl;
     border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.05);
 
     @media (min-width: $breakpoint-md) {
-        grid-template-columns: 20rem 1fr; 
+        grid-template-columns: 20rem 1fr;
         gap: $space-xxxl;
         align-items: start;
 
@@ -75,7 +75,7 @@
             height: 100%;
             object-fit: cover;
         }
-        
+
         .row-badge {
             position: absolute;
             top: 0.8rem;
@@ -110,7 +110,7 @@
             flex-wrap: wrap;
             gap: $space-md;
             margin-bottom: $space-lg;
-            
+
             .meta-item {
                 font-size: $font-size-xxs;
                 color: $color-text-light;
@@ -124,19 +124,19 @@
         }
 
         .row-desc {
-            color: rgba(255, 255, 255, 0.85); 
+            color: rgba(255, 255, 255, 0.85);
             font-size: 1.0625rem;
             line-height: 1.8;
             margin-bottom: $space-xl;
             font-weight: $font-weight-light;
             white-space: pre-line;
-            width: 100%; 
+            width: 100%;
         }
 
         .pill-button-wow {
             background: transparent;
             color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.8); 
+            border: 1px solid rgba(255, 255, 255, 0.8);
             padding: 0.7rem 2.2rem;
             border-radius: 100px;
             font-size: $font-size-xxs;
@@ -169,19 +169,17 @@
   background: transparent;
 }
 
-// Якоря для ссылок меню (отступ под sticky-навбар)
+#selected,
 #genre,
 #technique {
   scroll-margin-top: 5rem;
 }
 
-// Секции не обрезают свечение карточек
 .homepage-wrapper .home-categories-section {
   overflow: visible !important;
 }
 
-// Gap между Genre и Technique (как между Hero и Genre)
+#genre,
 #technique {
   margin-top: -5rem;
 }
-

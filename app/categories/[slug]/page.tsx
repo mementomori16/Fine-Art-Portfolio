@@ -7,6 +7,7 @@ import {
   groupPaintingsByYear,
   getAvailableYears,
 } from "../../data/paintings";
+import { CATEGORY_SEO, SITE } from "../../lib/seoPages";
 import ArtworkCard from "../../../src/components/ArtworkCard/ArtworkCard";
 import CategoryTitle from "../../../src/components/CategoryTitle/CategoryTitle";
 import englishData from "../../../public/locales/english.json";
@@ -69,19 +70,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   const titleEn =
     getCategoryTitleFromDict(LOCALE_DICTS.en, slug, category.titleKey) || formatSlugFallback(slug);
-  const titleDe = getCategoryTitleFromDict(LOCALE_DICTS.de, slug, category.titleKey);
-  const titleFr = getCategoryTitleFromDict(LOCALE_DICTS.fr, slug, category.titleKey);
 
   const siteName = "Ilya Medvedev";
-  const allNames = Array.from(new Set([titleEn, titleDe, titleFr].filter(Boolean)));
-  const description = `${allNames.join(" / ")} — ${siteName}`;
+  const title = `${titleEn} | ${siteName}`;
+  const description =
+    CATEGORY_SEO[slug]?.description ?? `${titleEn}. Works by Ilya Medvedev, based in Basel.`;
+  const url = `${SITE}/categories/${slug}`;
 
   return {
-    title: `${titleEn} | ${siteName}`,
+    title,
     description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${titleEn} | ${siteName}`,
+      title,
       description,
+      url,
       images: category.cloudinaryId
         ? [
             {

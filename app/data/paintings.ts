@@ -636,7 +636,7 @@ export const PAINTINGS: Painting[] = [
   },
   {
     id: "drw_19",
-    slug: "lena-on-soda",
+    slug: "lena-on-sofa",
     category: "drawings",
     subcategory: "nude",
     style: "nude",

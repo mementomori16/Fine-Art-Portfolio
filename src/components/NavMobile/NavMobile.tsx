@@ -67,16 +67,21 @@ const LANGUAGES = [
   { code: "en", label: "EN" },
   { code: "de", label: "DE" },
   { code: "fr", label: "FR" },
+  { code: "ru", label: "RU" },
 ];
 
 const NavMobile = () => {
   const [isOpen, setOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
   const [isPaintingsOpen, setIsPaintingsOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [isTop, setIsTop] = useState(true);
 
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const { t, i18n } = useTranslation("translation");
   const langRef = useRef<HTMLDivElement>(null);
+  const lastY = useRef(0);
 
   const handleClose = () => {
     setOpen(false);
@@ -84,7 +89,6 @@ const NavMobile = () => {
     setIsPaintingsOpen(false);
   };
 
-  // Ссылка на секцию Home: закрываем меню и просим штору открыться и проскроллить
   const goToSection = (href: string) => {
     handleClose();
     const id = href.split("#")[1];
@@ -108,12 +112,47 @@ const NavMobile = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Прозрачный сверху, тёмный после прокрутки; скрывается вниз, появляется вверх
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY.current;
+
+      setIsTop(y < 24);
+
+      if (y < 80) {
+        setHidden(false);
+      } else if (delta > 8) {
+        setHidden(true);
+      } else if (delta < -8) {
+        setHidden(false);
+      }
+      lastY.current = y;
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const currentLangLabel =
     LANGUAGES.find((l) => l.code === i18n.language)?.label || "EN";
 
+  const isHidden = hidden && !isOpen && !isLangOpen;
+  const transparent = isTop && !isOpen;
+
+  const headerClass = [
+    "header-mobile",
+    isHidden ? "is-hidden" : "",
+    transparent ? "is-top" : "",
+    isHome ? "is-overlay" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <header className="header-mobile">
-      <nav className="navbarmobile" aria-label="Mobile Navigation">
+    <header className={headerClass}>
+      <nav className="navbarmobile" aria-label="Primary Navigation">
         <Link href="/" className="mobile-logo" onClick={handleClose}>
           <img src="/logo.svg" alt="Ilya Medvedev" className="mobile-logo-img" />
         </Link>
@@ -238,6 +277,14 @@ const NavMobile = () => {
             );
           })}
         </ul>
+
+        <div className="mobile-menu-bottom">
+          <img
+            src="/logo.svg"
+            alt="Ilya Medvedev"
+            className="mobile-menu-mark"
+          />
+        </div>
       </div>
     </header>
   );

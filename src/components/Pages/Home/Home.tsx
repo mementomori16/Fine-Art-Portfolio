@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import HelloHero from '../HelloHero/HelloHero';
 import Categories from '../Categories/Categories';
 import StyleCategories from '../StyleCategories/StyleCategories';
+import SelectedWorksCard from '../../SelectedWorks/SelectedWorksCard';
 import VideoPage from '../../VideoPage/VideoPage';
 import './home.scss';
 
@@ -24,6 +25,10 @@ const Home: React.FC = () => {
       <HelloHero />
 
       <div ref={categoriesSectionRef}>
+        <section id="selected">
+          <SelectedWorksCard />
+        </section>
+
         <section id="genre">
           <StyleCategories />
         </section>

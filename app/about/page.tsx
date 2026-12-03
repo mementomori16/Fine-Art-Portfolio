@@ -16,17 +16,19 @@ export default function AboutPage({ params }: PageProps) {
   }
 
   const profileImageSrc = "https://res.cloudinary.com/dpayqcrg5/image/upload/v1779781725/detal-2021-ph2026_eu8ac6.jpg";
-  const secondaryImage1Src = "https://res.cloudinary.com/dpayqcrg5/image/upload/v1769855744/Ily500kb_yvswlt.jpg"; 
+  const secondaryImage1Src = "https://res.cloudinary.com/dpayqcrg5/image/upload/v1769855744/Ily500kb_yvswlt.jpg";
 
   const exhibitionsList = t("about.exhibitionsList", { returnObjects: true });
   const exhibitions = Array.isArray(exhibitionsList) ? exhibitionsList : [];
+
+  const publicationsList = t("about.publicationsList", { returnObjects: true });
+  const publications = Array.isArray(publicationsList) ? publicationsList : [];
 
   return (
     <main className="about-page">
       <div className="about-ambient-glow" />
 
       <div className="about-editorial-grid">
-        
         <header className="grid-full-width section-header">
           <h1 className="category-main-title">{t("about.title")}</h1>
         </header>
@@ -47,7 +49,7 @@ export default function AboutPage({ params }: PageProps) {
             <p>{t("about.section1Text1")}</p>
             <p>{t("about.section1Text2")}</p>
           </section>
-          
+
           <section className="bio-section">
             <h2>{t("about.section2Title")}</h2>
             <p>{t("about.section2Text")}</p>
@@ -80,24 +82,25 @@ export default function AboutPage({ params }: PageProps) {
                 }}
               />
             </p>
-          </section>
-        </div>
-
-        {/* Exhibitions Block with integrated Artfacts Reference Link */}
-        <div className="grid-item exhibitions-block">
-          <hr className="grid-separator" />
-          <section className="bio-section exhibitions-section">
-            
-            <div className="exhibitions-header-group">
-              <h2>{t("about.exhibitionsTitle")}</h2>
-              <a 
-                href="https://artfacts.net/artist/ilya-medvedev-1981-ch" 
-                target="_blank" 
+            <p className="bio-external-ref">
+              <a
+                href="https://artfacts.net/artist/ilya-medvedev-1981-ch"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="artfacts-external-link"
               >
-                {t("about.viewOnArtfacts", "Complete Registry on Artfacts")} ↗
+                {t("about.viewOnArtfacts", "Artist profile on Artfacts")} ↗
               </a>
+            </p>
+          </section>
+        </div>
+
+        {/* Exhibitions Block */}
+        <div className="grid-item exhibitions-block">
+          <hr className="grid-separator" />
+          <section className="bio-section exhibitions-section">
+            <div className="exhibitions-header-group">
+              <h2>{t("about.exhibitionsTitle")}</h2>
             </div>
 
             <div className="exhibitions-list">
@@ -114,6 +117,40 @@ export default function AboutPage({ params }: PageProps) {
           </section>
         </div>
 
+        {/* Publications Block */}
+        <div className="grid-item publications-block">
+          <hr className="grid-separator" />
+          <section className="bio-section publications-section">
+            <div className="publications-header-group">
+              <h2>{t("about.publicationsTitle", "Publications")}</h2>
+            </div>
+
+            <div className="publications-list">
+              {publications.map((item: any, index: number) => (
+                <div key={index} className="publication-item">
+                  <span className="publication-year">{item.year}</span>
+                  <div className="publication-info">
+                    {item.url ? (
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="publication-title publication-link"
+                      >
+                        {item.title} ↗
+                      </a>
+                    ) : (
+                      <span className="publication-title">{item.title}</span>
+                    )}
+                    {item.source && (
+                      <span className="publication-source">{item.source}</span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
     </main>
   );

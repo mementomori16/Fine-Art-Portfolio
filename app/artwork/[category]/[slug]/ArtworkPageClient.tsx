@@ -28,8 +28,6 @@ export default function ArtworkPageClient({ painting }: { painting: any }) {
 
   const descriptionKey = painting.descriptionKey || `artwork.${painting.id}.description`;
 
-  // Название, материал, размер и описание приходят с сервера на английском (из english.json).
-  // Здесь они заменяются на язык посетителя; английский остаётся запасным
   const localized = {
     ...painting,
     title: resolveLocalizedField(t, `artwork.${painting.id}.title`, painting.title || ""),
@@ -38,8 +36,6 @@ export default function ArtworkPageClient({ painting }: { painting: any }) {
     description: resolveLocalizedField(t, descriptionKey, painting.description || ""),
   };
 
-  // Выбор тумбнейла: меняем картину и, если блок с ней ушёл выше начала экрана
-  // (или под шапку сайта), плавно возвращаемся к нему
   const handleSelectImage: React.Dispatch<React.SetStateAction<number>> = (value) => {
     setCurrentImageIndex(value);
 
@@ -58,7 +54,7 @@ export default function ArtworkPageClient({ painting }: { painting: any }) {
         <div
           ref={layoutRef}
           className="artwork-layout"
-          style={{ scrollMarginTop: "calc(var(--nav-height, 0px) + 1rem)" }}
+          style={{ scrollMarginTop: "calc(var(--nav-height, 5rem) + 1.5rem)" }}
         >
           <ArtworkViewer painting={localized} currentImageIndex={currentImageIndex} />
           <ArtworkInfo

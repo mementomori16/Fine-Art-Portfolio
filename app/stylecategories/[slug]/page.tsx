@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { PAINTINGS, STYLE_CATEGORIES, getPaintingsByStyle } from "../../data/paintings";
+import { GENRE_SEO, SITE } from "../../lib/seoPages";
 import ArtworkCard from "../../../src/components/ArtworkCard/ArtworkCard";
 import CategoryTitle from "../../../src/components/CategoryTitle/CategoryTitle";
 import englishData from "../../../public/locales/english.json";
@@ -67,23 +68,25 @@ function formatSlugFallback(slug: string): string {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const styleCat = STYLE_CATEGORIES?.find((s) => s.slug === slug);
-  if (!styleCat) return { title: "Gallery | Fine Art" };
+  if (!styleCat) return { title: "Gallery | Ilya Medvedev" };
 
   const titleEn =
     getStyleTitleFromDict(LOCALE_DICTS.en, slug, styleCat.titleKey) || formatSlugFallback(slug);
-  const titleDe = getStyleTitleFromDict(LOCALE_DICTS.de, slug, styleCat.titleKey);
-  const titleFr = getStyleTitleFromDict(LOCALE_DICTS.fr, slug, styleCat.titleKey);
 
   const siteName = "Ilya Medvedev";
-  const allNames = Array.from(new Set([titleEn, titleDe, titleFr].filter(Boolean)));
-  const description = `${allNames.join(" / ")} — ${siteName}`;
+  const title = `${titleEn} | ${siteName}`;
+  const description =
+    GENRE_SEO[slug]?.description ?? `${titleEn}. Works by Ilya Medvedev, based in Basel.`;
+  const url = `${SITE}/stylecategories/${slug}`;
 
   return {
-    title: `${titleEn} | ${siteName}`,
+    title,
     description,
+    alternates: { canonical: url },
     openGraph: {
-      title: `${titleEn} | ${siteName}`,
+      title,
       description,
+      url,
       images: styleCat.coverImage
         ? [
             {
