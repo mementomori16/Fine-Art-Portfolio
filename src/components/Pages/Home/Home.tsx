@@ -6,6 +6,7 @@ import Categories from '../Categories/Categories';
 import StyleCategories from '../StyleCategories/StyleCategories';
 import SelectedWorksCard from '../../SelectedWorks/SelectedWorksCard';
 import VideoPage from '../../VideoPage/VideoPage';
+import { SHOW_SELECTED_ON_HOME } from '@/app/data/selectedWorks';
 import './home.scss';
 
 const Home: React.FC = () => {
@@ -25,9 +26,11 @@ const Home: React.FC = () => {
       <HelloHero />
 
       <div ref={categoriesSectionRef}>
-        <section id="selected">
-          <SelectedWorksCard />
-        </section>
+        {SHOW_SELECTED_ON_HOME && (
+          <section id="selected">
+            <SelectedWorksCard />
+          </section>
+        )}
 
         <section id="genre">
           <StyleCategories />

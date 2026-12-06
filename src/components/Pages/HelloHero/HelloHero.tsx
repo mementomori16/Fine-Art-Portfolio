@@ -4,31 +4,39 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import './helloHero.scss';
 
 const HERO_IMAGES = [
-  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1779620844/ph2026kineret-2-500kb_qzscpo.jpg',
+  
   'https://res.cloudinary.com/dpayqcrg5/image/upload/v1779613680/IMG_4838ph2026-2-500kb_qsqudt.jpg',
   'https://res.cloudinary.com/dpayqcrg5/image/upload/v1791641325/IMG_4285-2ph2026-2-500kb_i00dnd.jpg',
-  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1782937567/good_Alla_2026_photoshop-500kb_q5prhs.jpg',
   'https://res.cloudinary.com/dpayqcrg5/image/upload/v1779781882/detail2021-ph2026_l7zv21.jpg',
+  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1796596816/IMG_8469ph2026-500kblkn_bfvihv.jpg',
+  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1796507367/varnished-and-photoshoped-small-2-16-9-2_dyap8a.jpg',
+
 ];
 
-// Вертикальные кадры для телефонов. Добавьте сюда 3–5 ссылок Cloudinary.
-// Пока список пустой, на телефоне те же картины, но Cloudinary сам вырезает из них вертикальный кадр
-const MOBILE_IMAGES: string[] = [];
+// Кадры для телефона. Показываются как есть, без автоматической вырезки.
+const MOBILE_IMAGES: string[] = [
+  
+  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1796504375/IMG_4838ph2026-2-9-16_xuorde.jpg',
+  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1796504373/IMG_8469ph2026-500kb-9-16_jw9bej.jpg',
+  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1796596431/IMG_4285-2ph20269-16-2_lgnvzo.jpg',
+  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1796505997/detail2021-ph2026-9-16_fuizfj.jpg',
+  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1796596422/Untitled_Panorama-21-2-ph2026-2585858_l7dt6y.jpg',
+  'https://res.cloudinary.com/dpayqcrg5/image/upload/v1796506556/varnished-and-photoshoped-small-2-9-16_zvnpro.jpg',
+
+];
 
 // Высота слоя относительно секции: должна совпадать с height: 112% в helloHero.scss
 const LAYER_SCALE = 1.12;
-const LOAD_TIMEOUT = 15000; // мс: картину, которая не грузится дольше, пропускаем
+const LOAD_TIMEOUT = 15000;
 
 type Env = { mobile: boolean; width: number };
 
-// Cloudinary: размер, качество, формат. Адреса с уже заданными преобразованиями не трогаем
 const buildSrc = (url: string, env: Env, dedicatedMobile: boolean): string => {
   if (!url.includes('res.cloudinary.com') || !url.includes('/upload/')) return url;
   const after = url.split('/upload/')[1] ?? '';
   if (!/^v\d+\//.test(after)) return url;
 
   if (env.mobile && !dedicatedMobile) {
-    // вертикальная вырезка 9:16 с автоматическим выбором главной области; c_lfill не растягивает маленькие файлы
     return url.replace('/upload/', `/upload/ar_9:16,c_lfill,g_auto,w_${env.width},f_auto,q_auto:good/`);
   }
   return url.replace('/upload/', `/upload/f_auto,q_auto:good,w_${env.width},c_limit/`);
@@ -36,26 +44,18 @@ const buildSrc = (url: string, env: Env, dedicatedMobile: boolean): string => {
 
 interface HelloHeroProps {
   images?: string[];
-  /** Вертикальные кадры для телефона. Если пусто, берётся вертикальная вырезка из images */
   mobileImages?: string[];
-  slideDuration?: number; // мс между сменами
-  fadeDuration?: number; // мс самого перехода
+  slideDuration?: number;
+  fadeDuration?: number;
   navbarHeight?: string;
-  /** false, пока закрыты шторы; true, когда они начали открываться. Без шторы по умолчанию true */
   start?: boolean;
-  /** Пауза (мс) после открытия до появления имени: пока шторы расходятся */
   revealDelay?: number;
-  /** Подпись под именем */
+  /** Подпись под именем. Пусто = подписи и линии нет */
   subtitle?: string;
-  /** Файл логотипа в public */
   logoSrc?: string;
-  /** Сила затемнения под именем и по краям: 0 = нет, 1 = как было */
   shade?: number;
-  /** false: без движения картин, только кроссфейд (для слабых устройств и проверки) */
   motion?: boolean;
-  /** true: Cloudinary отдаёт уменьшенные копии */
   optimizeCloudinary?: boolean;
-  /** Потолок ширины для больших экранов, px. На 4K-мониторах можно поставить 3200 */
   maxWidth?: number;
 }
 
@@ -67,7 +67,7 @@ export default function HelloHero({
   navbarHeight = '0px',
   start = true,
   revealDelay = 900,
-  subtitle = 'Artist',
+  subtitle = '',
   logoSrc = '/ilya-medvedev.svg',
   shade = 0.6,
   motion = true,
@@ -78,19 +78,15 @@ export default function HelloHero({
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState<number | null>(null);
-  // ИЗМЕНЕНО: пропорции хранятся по реальному адресу картинки (srcs[i]), а не по оригиналу
   const [ratios, setRatios] = useState<Record<string, number>>({});
-  // размер слоя в px: нужен, чтобы посчитать cover и величину проезда
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   const [lowEnd, setLowEnd] = useState(false);
-  // телефон или нет и ширина загружаемых картин; известно только в браузере
   const [env, setEnv] = useState<Env | null>(null);
 
   const currentRef = useRef(0);
   const readyRef = useRef<Set<string>>(new Set());
   const keepAliveRef = useRef<HTMLImageElement[]>([]);
 
-  // Телефон и вертикальные экраны получают вертикальные кадры; ширина считается от экрана и плотности пикселей
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 820px), (max-aspect-ratio: 1/1)');
 
@@ -117,28 +113,23 @@ export default function HelloHero({
     [list, optimizeCloudinary, env, dedicatedMobile]
   );
 
-  // Список сменился (поворот экрана): начинаем с первой картины
   useEffect(() => {
     setCurrentIndex(0);
     setPrevIndex(null);
     currentRef.current = 0;
   }, [list]);
 
-  // Слабое устройство (deviceMemory есть в Chrome/Android): движение отключаем, остаётся кроссфейд
   useEffect(() => {
     const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
     if (typeof mem === 'number' && mem <= 2) setLowEnd(true);
   }, []);
 
-  // Загрузка по очереди: первая картина одна, остальные после неё.
-  // Идёт и за закрытыми шторами, поэтому к открытию картины уже готовы.
-  // Ссылки на Image храним, чтобы браузер не выбросил декодированный кадр
   useEffect(() => {
     if (!env) return;
     let cancelled = false;
 
     const load = async (i: number) => {
-      const key = srcs[i]; // ИЗМЕНЕНО: ключ = реальный адрес
+      const key = srcs[i];
       const img = new Image();
       img.decoding = 'async';
       img.src = key;
@@ -159,20 +150,19 @@ export default function HelloHero({
       try {
         await Promise.race([decoded, timeout]);
       } catch {
-        return; // не загрузилась: пропускаем, слайдер её не покажет
+        return;
       }
 
       if (cancelled || !img.naturalWidth || !img.naturalHeight) return;
-      readyRef.current.add(key); // ИЗМЕНЕНО
+      readyRef.current.add(key);
       const ratio = img.naturalWidth / img.naturalHeight;
-      setRatios((prev) => (prev[key] ? prev : { ...prev, [key]: ratio })); // ИЗМЕНЕНО
+      setRatios((prev) => (prev[key] ? prev : { ...prev, [key]: ratio }));
     };
 
     const run = async () => {
       for (let i = 0; i < list.length; i++) {
         if (cancelled) return;
         await load(i);
-        // пауза между картинками: страница и первые экраны успевают загрузиться
         await new Promise((r) => setTimeout(r, i === 0 ? 600 : 250));
       }
     };
@@ -185,7 +175,6 @@ export default function HelloHero({
     };
   }, [list, srcs, env]);
 
-  // Размер слоя следит за секцией (поворот экрана, ресайз)
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -202,24 +191,21 @@ export default function HelloHero({
     return () => ro.disconnect();
   }, []);
 
-  // Смена слайдов: начинается только после открытия штор
   useEffect(() => {
     if (!start || list.length <= 1) return;
 
     let timer: ReturnType<typeof setTimeout> | undefined;
     let fallback: ReturnType<typeof setTimeout> | undefined;
 
-    // первая готовая (декодированная) картинка после текущей: нерабочие пропускаем
     const pickNext = (): number | null => {
       for (let step = 1; step < list.length; step++) {
         const idx = (currentRef.current + step) % list.length;
-        if (readyRef.current.has(srcs[idx])) return idx; // ИЗМЕНЕНО
+        if (readyRef.current.has(srcs[idx])) return idx;
       }
       return null;
     };
 
     const tick = () => {
-      // вкладка в фоне или следующая картинка ещё не готова: ждём, а не показываем недогруженное
       const next = document.hidden ? null : pickNext();
       if (next === null) {
         timer = setTimeout(tick, 300);
@@ -231,7 +217,6 @@ export default function HelloHero({
       setPrevIndex(from);
       setCurrentIndex(next);
 
-      // страховка: основной способ убрать уходящий слой это transitionend (см. ниже)
       clearTimeout(fallback);
       fallback = setTimeout(() => setPrevIndex(null), fadeDuration + 400);
 
@@ -244,24 +229,21 @@ export default function HelloHero({
       clearTimeout(timer);
       clearTimeout(fallback);
     };
-  }, [start, list, srcs, slideDuration, fadeDuration]); // ИЗМЕНЕНО: добавлен srcs
+  }, [start, list, srcs, slideDuration, fadeDuration]);
 
-  // Какая картинка будет следующей: её слой монтируем заранее (с opacity 0), чтобы смена шла без «вспышки»
   let nextIndex: number | null = null;
   for (let step = 1; step < list.length; step++) {
     const idx = (currentIndex + step) % list.length;
-    if (ratios[srcs[idx]]) { // ИЗМЕНЕНО
+    if (ratios[srcs[idx]]) {
       nextIndex = idx;
       break;
     }
   }
 
-  // Движение длится ровно до момента, когда слой скрывается: без паузы и замедления в конце
   const scanDuration = `${(slideDuration + fadeDuration + 50) / 1000}s`;
   const motionOn = motion && !lowEnd;
   const mobile = !!env?.mobile;
 
-  // На телефоне вертикальной прокрутки почти нет (кадр уже вертикальный): наезд и дрейф сильнее
   const z0 = mobile ? 1.14 : 1.08;
   const z1 = mobile ? 1.02 : 1.02;
   const drift = mobile ? 0.035 : 0.02;
@@ -285,21 +267,17 @@ export default function HelloHero({
       }
     >
       {list.map((url, idx) => {
-        const ratio = ratios[srcs[idx]]; // ИЗМЕНЕНО
+        const ratio = ratios[srcs[idx]];
         const isActive = idx === currentIndex;
         const isLeaving = idx === prevIndex && !isActive;
         const isNext = idx === nextIndex;
 
-        // в DOM только текущий, уходящий и следующий слои, и только после декодирования
         if (!box || !ratio || !(isActive || isLeaving || isNext)) return null;
 
-        // cover: такой же размер, как у background-size: cover
         const dh = Math.ceil(Math.max(box.h, box.w / ratio));
         const dw = Math.ceil(dh * ratio);
-        // на сколько картина выше слоя: ровно столько она проезжает сверху вниз
         const pan = Math.max(0, dh - box.h);
 
-        // начало и конец движения (наезд идёт в keyframes)
         const ty0 = -drift * box.h;
         const ty1 = drift * box.h - pan;
 
@@ -310,7 +288,6 @@ export default function HelloHero({
             key={url}
             className={`verticalScanLayer ${state}`}
             onTransitionEnd={(e) => {
-              // новый слой полностью проявился: теперь уходящий можно убрать незаметно
               if (isActive && e.propertyName === 'opacity') setPrevIndex(null);
             }}
           >

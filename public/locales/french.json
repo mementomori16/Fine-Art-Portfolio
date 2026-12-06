@@ -126,7 +126,12 @@
     "drw_41": { "title": "Juge de Berlin", "medium": "Pastels à l'huile sur papier", "size": "21 x 29.7 cm" },
     "drw_42": { "title": "Pieds de Celine", "medium": "Pastels à l'huile sur papier", "size": "21 x 29.7 cm" },
     "drw_43": { "title": "Punk de rue de Leipzig", "medium": "Graphite sur papier", "size": "21 x 29.7 cm" },
-    "drw_44": { "title": "Portrait intime de Katya", "medium": "Graphite sur papier", "size": "29.7 x 42 cm" },
+    "drw_44": { "title": "Jenya - Checka", "medium": "Pastels à l'huile sur papier", "size": "21 x 29.7 cm" },
+    "drw_45": { "title": "Portrait intime de Katya", "medium": "Graphite sur papier", "size": "29.7 x 42 cm" },
+    "drw_46": { "title": "Tueur en série Alexandre Pitchouchkine", "medium": "Graphite sur papier", "size": "21 x 29,7 cm" },
+    "drw_47": { "title": "Portrait de Lars, habitant de Berlin-Est", "medium": "Pastels à l'huile sur papier", "size": "21 x 29,7 cm" },
+
+
 
     "wat_01": { "title": "Éphémère", "medium": "Aquarelle sur papier coton", "size": "36 x 26 cm" },
     "wat_02": { "title": "Femme enceinte nue sur les rochers au bord de la mer", "medium": "Aquarelle sur papier coton", "size": "38 x 56 cm" },
@@ -157,6 +162,8 @@
     "oth_08": { "title": "Ange de Dieu", "medium": "Tempera à l'œuf sur pierre apprêtée", "size": "11 x 14 x 5 cm" },
     "oth_09": { "title": "Prophète Moïse", "medium": "Tempera à l'œuf sur panneau de bois apprêté", "size": "36 x 46 x 2 cm" },
     "oth_10": { "title": "Saint inconnu. Icône vieillie artificiellement", "medium": "Tempera à l'œuf et feuille d'or 24K sur panneau de bois apprêté", "size": "14.6 x 20.3 x 2 cm" },
+    "oth_11": { "title": "Portrait de Christ", "medium": "Tempera à l'œuf sur panneau de bois apprêté", "size": "46.5 x 36 x 2 cm" },
+    "oth_12": { "title": "L'Apôtre Jean le Théologien dans la contemplation lors de la Transfiguration", "medium": "Tempera à l'œuf sur panneau de bois apprêté", "size": "26 x 35 x 2 cm" },
 
     "psy_01": { "title": "Repas McDonald's à Moscou, place Pouchkine", "medium": "Huile sur toile", "size": "145 x 191 cm" },
     "psy_02": { "title": "Monde froid", "medium": "Huile sur toile", "size": "70.5 x 104.5 cm" },
@@ -164,8 +171,9 @@
     "psy_04": { "title": "Conversation sur la musique underground", "medium": "Huile sur toile", "size": "120 x 100 cm" },
     "psy_05": { "title": "Garçon poussé à bout avec un fusil d'assaut", "medium": "Huile sur toile", "size": "143 x 193 cm" },
     "psy_06": { "title": "Petits chiens", "medium": "Huile sur toile", "size": "143 x 193 cm" },
-    "psy_07": { "title": "Enseignant perdu", "medium": "Huile sur toile", "size": "120 x 100 cm" },
-    "psy_08": { "title": "Papa et Mamie sont à la maison", "medium": "Huile sur toile", "size": "40 x 50 cm" }
+    "psy_07": { "title": "Le professeur désemparé", "medium": "Huile sur toile", "size": "120 x 100 cm" },
+    "psy_08": { "title": "Papa et Mamie sont à la maison", "medium": "Huile sur toile", "size": "40 x 50 cm" },
+    "psy_09": { "title": "les gars de la rue", "medium": "Acrylique sur papier", "size": "29.7 x 42 cm" }
   },
 
   "about": {
@@ -275,7 +283,7 @@
     },
     "connect": {
       "title": "Contact",
-      "email": "info@profineart.ch"
+      "email": "info@ilyamedvedev.com"
     },
     "payments": {
       "title": "Paiements",

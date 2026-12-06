@@ -254,7 +254,7 @@ export const PAINTINGS: Painting[] = [
     year: "2020-2021",
     tags: ["memento-mori","vanitas"],
     images: makeImageSet(
-      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1795380735/1ph2026-2-1mb_arkevn.jpg"
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1779782494/Vanitas_ph2026500KB2_gyxk8l.jpg"
     ),
     thumbnail:
       "https://res.cloudinary.com/dpayqcrg5/image/upload/v1779781725/detal-2021-ph2026_eu8ac6.jpg",
@@ -283,7 +283,7 @@ export const PAINTINGS: Painting[] = [
     year: "2012",
     tags: ["nude"],
     images: makeImageSet(
-      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1795381537/IMG_4906_photoshoped_12.2025-2026-500kb_ee9h5q.jpg"
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796399715/IMG_4906_photoshoped_12.2026_jleolb.jpg"
     ),
     thumbnail:
       "https://res.cloudinary.com/dpayqcrg5/image/upload/v1782937567/good_Alla_2026_photoshop-500kb_q5prhs.jpg",
@@ -297,7 +297,7 @@ export const PAINTINGS: Painting[] = [
     year: "2008",
     tags: ["nude","vanitas"],
     images: makeImageSet(
-      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1770367743/photoshoped_2025_Royal_Gore._Oil_on_canvas_111_x_200_cm._2008._500kb_e9z43l.jpg"
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796491833/photoshoped_2026_-2-Royal_Gore._Oil_on_canvas_111_x_200_cm._2008._Ilya_Medvedev-500kb_ceew5q.jpg"
     ),
   },
   {
@@ -332,7 +332,7 @@ export const PAINTINGS: Painting[] = [
     year: "2018",
     tags: ["memento-mori"],
     images: makeImageSet(
-      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1795113336/edgein-new-21ph2026-500kb_rxq3rg.jpg"
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796492304/Untitled_Panorama-21-2-ph2026-500kb_wopedl.jpg"
     ),
     thumbnail:
       "https://res.cloudinary.com/dpayqcrg5/image/upload/v1780072416/ed500kb_eb2ppw.jpg",
@@ -427,7 +427,7 @@ export const PAINTINGS: Painting[] = [
     year: "2024",
     tags: ["nude"],
     images: makeImageSet(
-      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1782219354/IMG_2668_photoshoped_2026-2-500kb_q7vlr1.jpg"
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796394274/IMG_32273-500kb_xgqamf.jpg"
     ),
   },
   {
@@ -934,8 +934,20 @@ export const PAINTINGS: Painting[] = [
       "https://res.cloudinary.com/dpayqcrg5/image/upload/v1795427867/IMG_2985-ph2026-500kb_g8kw3y.jpg"
     ),
    },
-   {
+  {
     id: "drw_44",
+    slug: "jenya-checka",
+    category: "drawings",
+    subcategory: "portrait",
+    style: "portrait",
+    year: "2024",
+    tags: ["portrait"],
+    images: makeImageSet(
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796394343/IMG_3221ph1225-500kb_qs0i5m.jpg"
+    ),
+   },
+   {
+    id: "drw_45",
     slug: "intimate-portrait-of-katya",
     category: "drawings",
     subcategory: "portrait",
@@ -947,6 +959,30 @@ export const PAINTINGS: Painting[] = [
     ),
       thumbnail:
       "https://res.cloudinary.com/dpayqcrg5/image/upload/v1795433076/IMG_4732-500kb_dlkbfc.jpg",
+   },
+   {
+    id: "drw_46",
+    slug: "serial-killer-alexander-pichushkin",
+    category: "drawings",
+    subcategory: "portrait",
+    style: "portrait, memento-mori",
+    year: "2024",
+    tags: ["portrait", "memento-mori"],
+    images: makeImageSet(
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796397177/IMG_3019ph2026-500kb_dbcvat.jpg"
+    ),
+   },
+  {
+    id: "drw_47",
+    slug: "portrait-of-Lars-East-Berlin-resident",
+    category: "drawings",
+    subcategory: "portrait",
+    style: "portrait",
+    year: "2017",
+    tags: ["portrait", "memento-mori"],
+    images: makeImageSet(
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796400156/IMG_2999-2026-500kb_e8ltxy.jpg"
+    ),
    },
  
 
@@ -1261,6 +1297,8 @@ export const PAINTINGS: Painting[] = [
     ),
     thumbnail:
       "https://res.cloudinary.com/dpayqcrg5/image/upload/v1782024237/IMG_2800-ph2026-500kb_ve1zk4.jpg",
+    thumbnail2:
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796418835/IMG_28052_n6jfit.jpg"
   },
   {
     id: "oth_09",
@@ -1282,6 +1320,28 @@ export const PAINTINGS: Painting[] = [
     tags: ["portrait", "icon", "heritage-antiques"],
     images: makeImageSet(
       "https://res.cloudinary.com/dpayqcrg5/image/upload/v1792244691/3ph-26_fz4haa.png"
+    ),
+  },
+  {
+    id: "oth_11",
+    slug: "icon",
+    category: "tempera",
+    style: "icon",
+    year: "2007",
+    tags: ["portrait", "icon", "tempera", "heritage-antiques"],
+    images: makeImageSet(
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796421039/Jesus_Christ_Face_._Egg_tempera_on_wooden_panel_46.5_x_36_cm.2005._photoshoped-2026-500kb_lthqyv.jpg"
+    ),
+  },
+   {
+    id: "oth_12",
+    slug: "icon",
+    category: "tempera",
+    style: "icon",
+    year: "2006",
+    tags: ["portrait", "icon", "tempera", "heritage-antiques"],
+    images: makeImageSet(
+      "https://res.cloudinary.com/dpayqcrg5/image/upload/v1796496502/IMG_4637-2026-500kb_tlguav.jpg"
     ),
   },
 
@@ -1399,6 +1459,17 @@ export const PAINTINGS: Painting[] = [
   tags: ["psychological-realism","portrait", "oil"],
   images: makeImageSet(
     "https://res.cloudinary.com/dpayqcrg5/image/upload/v1795161868/IMGP4635_1_photoshoped_big_2025-2026-500kb_h0w8ya.jpg"
+  ),
+},
+{
+  id: "psy_09",
+  slug: "street fellows",
+  category: "watercolors",
+  style: "psychological-realism",
+  year: "2010",
+  tags: ["psychological-realism","portrait", "watercolors"],
+  images: makeImageSet(
+    "https://res.cloudinary.com/dpayqcrg5/image/upload/v1779979092/IMG_4719ph26500kb_ndjjy4.jpg"
   ),
 }
 ];

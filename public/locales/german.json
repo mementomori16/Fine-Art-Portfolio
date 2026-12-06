@@ -126,7 +126,12 @@
     "drw_41": { "title": "Richter aus Berlin", "medium": "Ölpastell auf Papier", "size": "21 x 29.7 cm" },
     "drw_42": { "title": "Füße von Celine", "medium": "Ölpastell auf Papier", "size": "21 x 29.7 cm" },
     "drw_43": { "title": "Straßenpunk aus Leipzig", "medium": "Graphit auf Papier", "size": "21 x 29.7 cm" },
-    "drw_44": { "title": "Intimes Porträt von Katya", "medium": "Graphit auf Papier", "size": "29.7 x 42 cm" },
+    "drw_44": { "title": "Jenya - Checka", "medium": "Ölpastell auf Papier", "size": "21 x 29.7 cm" },
+    "drw_45": { "title": "Intimes Porträt von Katya", "medium": "Graphit auf Papier", "size": "29.7 x 42 cm" },
+    "drw_46": { "title": "Serienmörder Alexander Pichushkin", "medium": "Graphit auf Papier", "size": "21 x 29.7 cm" },
+    "drw_47": { "title": "Porträt von Lars, Bewohner von Ost-Berlin", "medium": "Ölpastellkreide auf Papier", "size": "21 x 29,7 cm" },
+    
+
 
     "wat_01": { "title": "Flüchtigkeit", "medium": "Aquarell auf Baumwollpapier", "size": "36 x 26 cm" },
     "wat_02": { "title": "Schwangere als Akt an den Meeresfelsen", "medium": "Aquarell auf Baumwollpapier", "size": "38 x 56 cm" },
@@ -157,6 +162,10 @@
     "oth_08": { "title": "Engel Gottes", "medium": "Eitempera auf grundiertem Stein", "size": "11 x 14 x 5 cm" },
     "oth_09": { "title": "Prophet Moses", "medium": "Eitempera auf grundierter Holztafel", "size": "36 x 46 x 2 cm" },
     "oth_10": { "title": "Unbekannter Heiliger. Künstlich gealterte Ikone", "medium": "Eitempera und 24K Blattgold auf grundierter Holztafel", "size": "14.6 x 20.3 x 2 cm" },
+    "oth_11": { "title": "Christusporträt", "medium": "Eitempera auf grundierter Holztafel", "size": "46,5 x 36 x 2 cm" },
+    "oth_12": { "title": "Der Apostel Johannes der Theologe im Schauen bei der Verklärung des Herrn", "medium": "Eitempera auf grundierter Holztafel", "size": "26 x 35 x 2 cm" },
+    
+
 
     "psy_01": { "title": "McDonald's-Mahlzeit in Moskau, Puschkin-Platz", "medium": "Öl auf Leinwand", "size": "145 x 191 cm" },
     "psy_02": { "title": "Kalte Welt", "medium": "Öl auf Leinwand", "size": "70.5 x 104.5 cm" },
@@ -164,8 +173,9 @@
     "psy_04": { "title": "Gespräch über Underground-Musik", "medium": "Öl auf Leinwand", "size": "120 x 100 cm" },
     "psy_05": { "title": "In die Enge getriebener Junge mit Maschinengewehr", "medium": "Öl auf Leinwand", "size": "143 x 193 cm" },
     "psy_06": { "title": "Hündchen", "medium": "Öl auf Leinwand", "size": "143 x 193 cm" },
-    "psy_07": { "title": "Verirrter Lehrer", "medium": "Öl auf Leinwand", "size": "120 x 100 cm" },
-    "psy_08": { "title": "Papa und Oma zu Hause", "medium": "Öl auf Leinwand", "size": "40 x 50 cm" }
+    "psy_07": { "title": "Der ratlose Lehrer", "medium": "Öl auf Leinwand", "size": "120 x 100 cm" },
+    "psy_08": { "title": "Papa und Oma zu Hause", "medium": "Öl auf Leinwand", "size": "40 x 50 cm" },
+    "psy_09": { "title": "Straßenkumpels", "medium": "Acryl auf Papier", "size": "29.7 x 42 cm" }
   },
 
   "about": {
@@ -275,7 +285,7 @@
     },
     "connect": {
       "title": "Kontakt",
-      "email": "info@profineart.ch"
+      "email": "info@ilyamedvedev.com"
     },
     "payments": {
       "title": "Zahlungen",

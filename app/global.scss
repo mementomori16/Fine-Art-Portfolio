@@ -253,7 +253,6 @@ body {
     overflow-x: hidden;
 }
 
-// Кнопки и поля ввода по умолчанию не наследуют шрифт страницы
 button,
 input,
 textarea,
@@ -471,57 +470,4 @@ a {
     footer {
         margin-top: auto;
     }
-}
-
-.curtain-wrapper {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  background-color: #000; 
-  cursor: pointer;
-}
-
-.curtain-half {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  z-index: 10;
-  background-color: #1a1a1a; 
-  background-image: 
-    repeating-linear-gradient(
-      90deg,
-      rgba(0, 0, 0, 0.4) 0px,
-      rgba(255, 255, 255, 0.02) 2px, 
-      transparent 20px,
-      rgba(0, 0, 0, 0.4) 40px
-    ),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
-  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.8);
-
-  &.left {
-    left: 0;
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  &.right {
-    right: 0;
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
-  }
-}
-
-.curtain-hint {
-  position: absolute;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  font-family: $font-family-base;
-  color: #ffffff;
-  text-transform: uppercase;
-  letter-spacing: 0.6em;
-  font-size: $font-size-sm;
-  opacity: 0.5;
 }

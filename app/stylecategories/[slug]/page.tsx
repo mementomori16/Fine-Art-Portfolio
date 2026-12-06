@@ -157,8 +157,8 @@ export default async function StylePage({ params }: { params: Promise<{ slug: st
           <div className="artwork-grid">
             {matchingPaintings.map((painting, index) => {
               const imageUrl =
-                painting.images?.large ||
                 painting.images?.medium ||
+                painting.images?.large ||
                 painting.thumbnail ||
                 "";
 

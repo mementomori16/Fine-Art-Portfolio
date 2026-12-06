@@ -126,7 +126,10 @@
     "drw_41": { "title": "Judge from Berlin", "medium": "Oil Pastels on Paper", "size": "21 x 29.7 cm" },
     "drw_42": { "title": "Feet of Celine", "medium": "Oil Pastels on Paper", "size": "21 x 29.7 cm" },
     "drw_43": { "title": "Street Punk from Leipzig", "medium": "Graphite on Paper", "size": "21 x 29.7 cm" },
-    "drw_44": { "title": "Intimate Portrait of Katya", "medium": "Graphite on Paper", "size": "29.7 x 42 cm" },
+    "drw_44": { "title": "Jenya - Checka", "medium": "Oil Pastels on Paper", "size": "21 x 29.7 cm" },
+    "drw_45": { "title": "Intimate Portrait of Katya", "medium": "Graphite on Paper", "size": "29.7 x 42 cm" },
+    "drw_46": { "title": "Serial Killer Alexander Pichushkin", "medium": "Graphite on Paper", "size": "21 x 29.7 cm" },
+    "drw_47": { "title": "Portrait of Lars, East Berlin Resident", "medium": "Oil Pastels on Paper", "size": "21 x 29.7 cm" },
 
     "wat_01": { "title": "Fleetingness", "medium": "Aquarelle on Cotton Paper", "size": "36 x 26 cm" },
     "wat_02": { "title": "Pregnant Nude by the Sea Rocks", "medium": "Aquarelle on Cotton Paper", "size": "38 x 56 cm" },
@@ -157,6 +160,9 @@
     "oth_08": { "title": "Angel of God", "medium": "Egg Tempera on primed Stone", "size": "11 x 14 x 5 cm" },
     "oth_09": { "title": "Prophet Moses", "medium": "Egg Tempera on primed Wood Panel", "size": "36 x 46 x 2 cm" },
     "oth_10": { "title": "Unknown Saint. Artificial Aged Icon", "medium": "Egg Tempera and 24K Gold Leaf on primed Wood Panel", "size": "14.6 x 20.3 x 2 cm" },
+    "oth_11": { "title": "Portrait of Christ", "medium": "Egg Tempera on primed Wood Panel", "size": "46.5 x 36 x 2 cm" },
+    "oth_12": { "title": "The Apostle John the Theologian Beholding at the Transfiguration", "medium": "Egg Tempera on primed Wood Panel", "size": "26 x 35 x 2 cm" },
+
 
     "psy_01": { "title": "McDonald's Meal in Moscow, Pushkin Square", "medium": "Oil on Canvas", "size": "145 x 191 cm" },
     "psy_02": { "title": "Cold World", "medium": "Oil on Canvas", "size": "70.5 x 104.5 cm" },
@@ -165,7 +171,8 @@
     "psy_05": { "title": "Driven Boy with a Machine Gun", "medium": "Oil on Canvas", "size": "143 x 193 cm" },
     "psy_06": { "title": "Doggies", "medium": "Oil on Canvas", "size": "143 x 193 cm" },
     "psy_07": { "title": "Lost Teacher", "medium": "Oil on Canvas", "size": "120 x 100 cm" },
-    "psy_08": { "title": "Daddy and Grandma are Home", "medium": "Oil on Canvas", "size": "40 x 50 cm" }
+    "psy_08": { "title": "Daddy and Grandma are Home", "medium": "Oil on Canvas", "size": "40 x 50 cm" },
+    "psy_09": { "title": "Street Fellows", "medium": "Acrylic on Paper", "size": "29.7 x 42 cm" }
   },
 
   "about": {
@@ -251,7 +258,7 @@
     },
     "connect": {
       "title": "Contact",
-      "email": "info@profineart.ch"
+      "email": "info@ilyamedvedev.com"
     },
     "payments": {
       "title": "Payments",

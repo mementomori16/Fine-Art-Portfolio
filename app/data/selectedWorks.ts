@@ -30,6 +30,9 @@ export const SCALE_OVERRIDE: Record<string, number> = {
 // Работы на светлой бумаге, которые нужно слегка притушить (пока пусто)
 export const DIM_IDS: string[] = [];
 
+// false: карточки на Home нет, страница работает только по прямой ссылке
+export const SHOW_SELECTED_ON_HOME = false;
+
 // Отдельная обложка 16:9 для карточки на Home (ссылка). Пусто = берётся SELECTED_COVER_ID
 export const SELECTED_COVER_IMAGE = "https://res.cloudinary.com/dpayqcrg5/image/upload/v1795434107/IMG_4880photoshoped_2026-500kb2_iqdro1.jpg";
 export const SELECTED_COVER_ID = "oil_08";

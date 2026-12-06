@@ -1,12 +1,12 @@
 import Home from "@/src/components/Pages/Home/Home";
 import { Metadata } from "next";
 
+const OG_IMAGE =
+  "https://res.cloudinary.com/dpayqcrg5/image/upload/c_fill,g_auto,w_1200,h_630,q_auto:eco,f_jpg/v1779613717/IMGP3286PH26-2-500b_nidce0.jpg";
+
 export const metadata: Metadata = {
   title: "Ilya Medvedev | Fine Art Gallery",
   description: "Fine Art Paintings & Drawings by Ilya Medvedev",
-  icons: {
-    icon: "/icon.svg",
-  },
   openGraph: {
     title: "Ilya Medvedev | Fine Art Gallery",
     description: "Explore original fine art paintings and drawings by Ilya Medvedev.",
@@ -14,8 +14,7 @@ export const metadata: Metadata = {
     siteName: "Ilya Medvedev",
     images: [
       {
-        // Replace this with the URL of your best/most representative painting
-        url: "https://res.cloudinary.com/dpayqcrg5/image/upload/v1779613717/IMGP3286PH26-2-500b_nidce0.jpg",
+        url: OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "Fine Art by Ilya Medvedev",
@@ -27,7 +26,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ilya Medvedev | Fine Art Gallery",
     description: "Explore original fine art paintings and drawings by Ilya Medvedev.",
-    images: ["https://res.cloudinary.com/dpayqcrg5/image/upload/v1779781882/detail2021-ph2026_l7zv21.jpg"],
+    images: [OG_IMAGE],
   },
 };
 

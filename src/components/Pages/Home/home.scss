@@ -177,9 +177,15 @@
 
 .homepage-wrapper .home-categories-section {
   overflow: visible !important;
+
+  /* на телефоне боковые поля 1rem, как на страницах категорий: картинки шире */
+  @media (max-width: 680px) {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
 }
 
-#genre,
+/* Gap между Genre и Technique */
 #technique {
   margin-top: -5rem;
 }
