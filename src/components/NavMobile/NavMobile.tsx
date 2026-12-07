@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Hamburger from "hamburger-react";
 import { useTranslation } from "react-i18next";
+import LocalizedLink, { useLang, stripLang, localize } from "../LocalizedLink/LocalizedLink";
 import "./navMobile.scss";
 
 interface NavSubItem {
@@ -70,6 +70,8 @@ const LANGUAGES = [
   { code: "ru", label: "RU" },
 ];
 
+const LANG_KEY = "site-lang";
+
 const NavMobile = () => {
   const [isOpen, setOpen] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
@@ -77,9 +79,11 @@ const NavMobile = () => {
   const [hidden, setHidden] = useState(false);
   const [isTop, setIsTop] = useState(true);
 
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-  const { t, i18n } = useTranslation("translation");
+  const pathname = usePathname() || "/";
+  const lang = useLang();
+  const plainPath = stripLang(pathname);
+  const isHome = plainPath === "/";
+  const { t } = useTranslation("translation");
   const langRef = useRef<HTMLDivElement>(null);
   const lastY = useRef(0);
 
@@ -97,9 +101,16 @@ const NavMobile = () => {
     }
   };
 
+  // Переход на тот же адрес с другим префиксом языка
   const changeLanguage = (lng: string) => {
-    i18n.changeLanguage(lng);
+    try {
+      localStorage.setItem(LANG_KEY, lng);
+    } catch {
+      /* localStorage недоступен */
+    }
     setIsLangOpen(false);
+    const target = localize(plainPath, lng) + window.location.search + window.location.hash;
+    window.location.assign(target);
   };
 
   useEffect(() => {
@@ -112,7 +123,6 @@ const NavMobile = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Прозрачный сверху, тёмный после прокрутки; скрывается вниз, появляется вверх
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
@@ -136,7 +146,7 @@ const NavMobile = () => {
   }, []);
 
   const currentLangLabel =
-    LANGUAGES.find((l) => l.code === i18n.language)?.label || "EN";
+    LANGUAGES.find((l) => l.code === lang)?.label || "EN";
 
   const isHidden = hidden && !isOpen && !isLangOpen;
   const transparent = isTop && !isOpen;
@@ -153,9 +163,9 @@ const NavMobile = () => {
   return (
     <header className={headerClass}>
       <nav className="navbarmobile" aria-label="Primary Navigation">
-        <Link href="/" className="mobile-logo" onClick={handleClose}>
+        <LocalizedLink href="/" className="mobile-logo" onClick={handleClose}>
           <img src="/logo.svg" alt="Ilya Medvedev" className="mobile-logo-img" />
-        </Link>
+        </LocalizedLink>
 
         <div className="mobile-right">
           <div className="mobile-lang-dropdown" ref={langRef}>
@@ -171,13 +181,13 @@ const NavMobile = () => {
 
             {isLangOpen && (
               <ul className="lang-menu">
-                {LANGUAGES.map((lang) => (
-                  <li key={lang.code}>
+                {LANGUAGES.map((l) => (
+                  <li key={l.code}>
                     <button
-                      className={`lang-option ${i18n.language === lang.code ? "selected" : ""}`}
-                      onClick={() => changeLanguage(lang.code)}
+                      className={`lang-option ${lang === l.code ? "selected" : ""}`}
+                      onClick={() => changeLanguage(l.code)}
                     >
-                      {lang.label}
+                      {l.label}
                     </button>
                   </li>
                 ))}
@@ -216,29 +226,29 @@ const NavMobile = () => {
                     {item.subGroups.map((group) => (
                       <div key={group.titleKey} className="submenu-group">
                         {group.href ? (
-                          <Link
+                          <LocalizedLink
                             href={group.href}
                             className="submenu-heading submenu-heading-link"
                             onClick={() => goToSection(group.href!)}
                           >
                             {t(group.titleKey)}
-                          </Link>
+                          </LocalizedLink>
                         ) : (
                           <span className="submenu-heading">{t(group.titleKey)}</span>
                         )}
 
                         <ul className="submenu-list">
                           {group.items.map((subItem) => {
-                            const isSubActive = pathname === subItem.href;
+                            const isSubActive = plainPath === subItem.href;
                             return (
                               <li key={subItem.href}>
-                                <Link
+                                <LocalizedLink
                                   href={subItem.href}
                                   className={`mobile-link sub-link ${isSubActive ? "active" : ""}`}
                                   onClick={handleClose}
                                 >
                                   {t(subItem.translationKey)}
-                                </Link>
+                                </LocalizedLink>
                               </li>
                             );
                           })}
@@ -250,7 +260,7 @@ const NavMobile = () => {
               );
             }
 
-            const isActive = pathname === item.href;
+            const isActive = plainPath === item.href;
 
             return (
               <li key={item.href} className="mobile-item">
@@ -265,13 +275,13 @@ const NavMobile = () => {
                     {labelText}
                   </a>
                 ) : (
-                  <Link
+                  <LocalizedLink
                     href={item.href!}
                     className={`mobile-link ${isActive ? "active" : ""}`}
                     onClick={handleClose}
                   >
                     {labelText}
-                  </Link>
+                  </LocalizedLink>
                 )}
               </li>
             );

@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
+import LocalizedLink from "../LocalizedLink/LocalizedLink";
 import "./artworkCard.scss";
 
 interface ArtworkCardProps {
@@ -14,13 +14,7 @@ interface ArtworkCardProps {
   index?: number;
 }
 
-// Ручная точка фокуса для отдельных картин: "x% y%".
-// Пример: oil_08: "50% 15%" (лицо высоко), drw_21: "30% 40%".
-const FOCUS: Record<string, string> = {
-  // oil_08: "50% 15%",
-};
-
-// Вертикальные картины в рамке 16:9 привязываем к верху: голова обычно в верхней трети
+const FOCUS: Record<string, string> = {};
 const PORTRAIT_FOCUS = "center 22%";
 
 export default function ArtworkCard({
@@ -36,7 +30,7 @@ export default function ArtworkCard({
   const objectPosition = FOCUS[String(id)] ?? autoFocus;
 
   return (
-    <Link href={`/artwork/${category}/${id}`} className="artwork-card">
+    <LocalizedLink href={`/artwork/${category}/${id}`} className="artwork-card">
       <div className="category-frame-wrapper">
         <div className="category-ambient-glow" />
         <div className="category-spotlight-beam" />
@@ -71,6 +65,6 @@ export default function ArtworkCard({
       <div className="category-curatorial-details">
         <h3 className="category-artwork-title">{t(title)}</h3>
       </div>
-    </Link>
+    </LocalizedLink>
   );
 }

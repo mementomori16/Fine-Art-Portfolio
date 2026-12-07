@@ -187,7 +187,7 @@
     "section3Title": "Observation publique spontanée",
     "section3Text": "En contraste direct avec l'espace contrôlé de l'atelier, le dessin en séance live constitue un pilier vital et spontané de la pratique. Medvedev quitte l'espace de travail traditionnel pour dessiner en temps réel dans des environnements publics dynamiques, notamment les rues de la ville, les parcs, les plages et les lieux fréquentés. Ces séances publiques privilégient l'immédiateté brute de l'instant. Dessiner directement d'après nature établit un contact viscéral et sans filtre avec la personnalité unique du sujet. Le lien énergétique forgé entre l'artiste et l'individu dans cette fenêtre exacte devient le sens central de l'œuvre, capturant des réalités psychologiques fugaces qui ne peuvent être simulées par un matériau de référence secondaire ou artificiel.",
     "section4Title": "Parcours académique et évolution stylistique",
-    "section4Text1": "La maîtrise technique et la profondeur théorique derrière cette pratique ont été affinées à travers un parcours académique rigoureux à plusieurs niveaux. La formation formelle a débuté par une spécialisation complète en peinture d'icônes byzantines au Patriarcat grec-orthodoxe de Jérusalem, apportant une maîtrise fondamentale des médiums techniques traditionnels, de la précision et des techniques historiques de glacis. Cette discipline classique a ensuite été élargie à des contextes académiques contemporains, avec l'obtention d'un Bachelor of Education in Fine Arts B.Ed.FA à la Faculté des arts HaMidrasha à Kfar Saba, suivie d'études en MFA à la Bezalel Academy of Arts and Design.",
+    "section4Text1": "La maîtrise technique et la profondeur théorique derrière cette pratique ont été affinées à travers un parcours académique rigoureux à plusieurs niveaux. La formation formelle a débuté par une spécialisation complète en peinture d'icônes byzantines au Patriarcat grec-orthodoxe de Jérusalem, apportant une maîtrise fondamentale des médiums techniques traditionnels, de la précision et des techniques historiques de glacis. Cette discipline classique a ensuite été élargie à des contextes académiques contemporains, avec l'obtention d'un Bachelor of Education in Fine Arts B.Ed.FA à la Faculté des arts HaMidrasha, suivie d'études en MFA à la Bezalel Academy of Arts.",
     "section4Text2": "Tout au long de ce parcours académique et d'une période ultérieure de cinq ans en tant que tatoueur, le vocabulaire de Medvedev a continuellement évolué. Medvedev s'est profondément engagé dans l'esthétique délibérément crue et transgressive du mouvement « Bad Painting », utilisant une touche brute et expressive pour bousculer les normes académiques conventionnelles, tout en aiguisant davantage une sensibilité graphique précise à l'anatomie humaine.",
     "section4Text3": "La pratique contemporaine synthétise ces voies parallèles en un réalisme psychologique profond. L'imagerie confronte des territoires viscéraux à travers des séries récurrentes centrées sur le grotesque, l'anatomie des autopsies, le portrait de nu et des interprétations modernes du memento mori. Cette production visuelle opère à l'intersection de la révérence classique et du tranchant contemporain, puisant des repères structurels chez les Maîtres anciens et le cinéma d'horreur, tout en étant portée par des paysages sonores variés allant des compositions classiques aux textures électroniques underground et aux musiques lourdes.",
     "section4Text4": "Parallèlement à une archive d'atelier de plus de mille œuvres, Medvedev canalise cet héritage technique et académique dans un projet éducatif privé, <a href=\"https://profineart.ch\" target=\"_blank\" rel=\"noopener noreferrer\">ProFineArt Studio Basel</a>, offrant un mentorat spécialisé en beaux-arts dans la région de Bâle.",
@@ -195,79 +195,54 @@
     "viewOnArtfacts": "Suivre sur Artfacts",
     "exhibitionsList": [
       { "year": "2025", "title": "Groupe : Dreams and Memories", "location": "Meta Space Gallery, Londres" },
-      { "year": "2013", "title": "Cargo Cult", "location": "MoBY Contemporary Art Museum, Bat Yam" },
-      { "year": "2012", "title": "Bezalel MFA Open Studio", "location": "Bezalel MFA Studios, Tel-Aviv" },
-      { "year": "2016", "title": "Groupe : A Way of Thinking", "location": "Serge Tiroche Contemporary, Jaffa" },
-      { "year": "2011", "title": "Solo : Distorted Idyll", "location": "Serge Tiroche Contemporary, Jaffa" },
-      { "year": "2010", "title": "Solo : Exposition de fin d'études", "location": "HaMidrasha – Faculty of the Arts, Kfar Saba" },
-      { "year": "2011", "title": "Groupe : Rodina", "location": "HaPiramida Contemporary Center, Haïfa" },
-      { "year": "2012", "title": "Groupe : Without Money", "location": "Gross Gallery, Tel-Aviv" },
-      { "year": "2010", "title": "Groupe : Story Slam", "location": "Kishon Gallery, Tel-Aviv" },
-      { "year": "2010", "title": "Art mural", "location": "Gymnasium Herzliya, Tel-Aviv" }
+      { "year": "2013", "title": "Cargo Cult", "location": "MoBY Contemporary Art Museum" },
+      { "year": "2012", "title": "Bezalel MFA Open Studio", "location": "Bezalel MFA Studios" },
+      { "year": "2016", "title": "Groupe : A Way of Thinking", "location": "Serge Tiroche Contemporary" },
+      { "year": "2011", "title": "Solo : Distorted Idyll", "location": "Serge Tiroche Contemporary" },
+      { "year": "2010", "title": "Solo : Exposition de fin d'études", "location": "HaMidrasha – Faculty of the Arts" },
+      { "year": "2011", "title": "Groupe : Rodina", "location": "HaPiramida Contemporary Center" },
+      { "year": "2012", "title": "Groupe : Without Money", "location": "Gross Gallery" },
+      { "year": "2010", "title": "Groupe : Story Slam", "location": "Kishon Gallery" }
     ],
-    "publicationsTitle": "Publications",
-    "publicationsList": [
-      {
-        "year": "2017",
-        "title": "Serge Tiroche sur l'avenir de la collection",
-        "source": "Collecteurs Magazine — Evrim Oralkan (3 juillet 2017)",
-        "url": "https://sergetiroche.com/exhibitions/31-idyll-distortion-distorted-idyll-by-ilya-medvedev-start-residence/overview/"
-      },
-      {
-        "year": "2011",
-        "title": "Idyll Distortion / Distorted Idyll par Ilya Medvedev — START Residence",
-        "source": "Serge Tiroche",
-        "url": "https://sergetiroche.com/exhibitions/31-idyll-distortion-distorted-idyll-by-ilya-medvedev-start-residence/overview/"
-      },
-      {
-        "year": "2011",
-        "title": "Archives Erev Rav (#11793)",
-        "source": "Erev Rav",
-        "url": "https://www.erev-rav.com/archives/11793?fbclid=IwY2xjawV1kJdleHRuA2FlbQIxMQBwZG9mBXNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR-TFUIUDJHXIu6TDg3Dp2nmNpIAz-9giQpUm0L5tP9ScT5fGvAxVua_nx6bHQ_aem_xZxEil0GpMtdnnSzJd2f4g"
-      },
-      {
-        "year": "2013",
-        "title": "Jour 5 — 7 mars 2013, BV",
-        "source": "Kunsten Israel",
-        "url": "https://kunstenisrael.wordpress.com/2013/04/30/day-5-march-7-2013-bv/"
-      },
-      {
-        "year": "2011",
-        "title": "Archives Erev Rav (#9770)",
-        "source": "Erev Rav",
-        "url": "https://www.erev-rav.com/archives/9770"
-      },
-      {
-        "year": "2010",
-        "title": "Aperçu de l'exposition collective Story Slam",
-        "source": "Renana Kishon",
-        "url": "https://renanakishon.wordpress.com/"
-      },
-      {
-        "year": "2010",
-        "title": "Exposition (#649)",
-        "source": "ArtBeat",
-        "url": "https://www.artbeat.co.il/Exhibition.php?ind=649"
-      },
-      {
-        "year": "2013",
-        "title": "Catalogue de l'exposition Cargo Cult au MoBY",
-        "source": "Scribd",
-        "url": "https://www.scribd.com/document/692968443/MoBY-CargoCult-Catalog"
-      },
-      {
-        "year": "2013",
-        "title": "Notice multimédia sur l'exposition Cargo Cult (#11714)",
-        "source": "NCCA",
-        "url": "http://www.ncca.ru/mediaitem?filial=2&itemid=11714&listpage=35"
-      },
-      {
-        "year": "2013",
-        "title": "Vidéo de l'exposition",
-        "source": "YouTube",
-        "url": "https://www.youtube.com/watch?v=B6RZnMEQ_LM"
-      }
-    ]
+"publicationsTitle": "Publications",
+  "publicationsList": [
+    {
+      "year": "2013",
+      "title": "Cargo Cult, catalogue d'exposition",
+      "source": "MoBY Museum of Contemporary Art (Scribd)",
+      "url": "https://www.scribd.com/document/692968443/MoBY-CargoCult-Catalog"
+    },
+    {
+      "year": "2013",
+      "title": "Cargo Cult, vidéo de l'exposition",
+      "source": "MoBY Museum of Contemporary Art (YouTube)",
+      "url": "https://www.youtube.com/watch?v=B6RZnMEQ_LM"
+    },
+    {
+      "year": "2013",
+      "title": "Article sur l'exposition Cargo Cult",
+      "source": "National Centre for Contemporary Arts (NCCA)",
+      "url": "http://www.ncca.ru/mediaitem?filial=2&itemid=11714&listpage=35"
+    },
+    {
+      "year": "2013",
+      "title": "Cargo Cult. Artistes de l'ancien bloc de l'Est, catalogue dans la collection de la bibliothèque",
+      "source": "National Centre for Contemporary Arts (NCCA), Moscou",
+      "url": "http://www.ncca.ru/mediaitem?filial=2&itemid=11714&listpage=35"
+    },
+    {
+      "year": "2011",
+      "title": "Idyll Distortion / Distorted Idyll, exposition personnelle",
+      "source": "Serge Tiroche Contemporary",
+      "url": "https://sergetiroche.com/exhibitions/31-idyll-distortion-distorted-idyll-by-ilya-medvedev-start-residence/overview/"
+    },
+    {
+      "year": "2010",
+      "title": "Critique de l'exposition collective Story Slam",
+      "source": "Renana Kishon",
+      "url": "https://renanakishon.wordpress.com/"
+    }
+  ]
   },
 
   "footer": {

@@ -186,7 +186,7 @@
     "section3Title": "Spontaneous Public Observation",
     "section3Text": "In direct contrast to the controlled space of the studio, live session drawing serves as a vital, spontaneous pillar of the practice. Medvedev steps out of the traditional workspace to draw in real time within dynamic public environments, including city streets, parks, beaches, and crowded venues. These public sessions prioritize the raw immediacy of the moment. Drawing directly from life establishes an unfiltered, visceral contact with the subject's unique personality. The energetic connection forged between the artist and the individual in that exact window becomes the core meaning of the artwork, capturing fleeting psychological realities that cannot be simulated through secondary or artificial reference material.",
     "section4Title": "Academic Background & Stylistic Evolution",
-    "section4Text1": "The technical command and theoretical depth behind this practice were refined through a rigorous, multi-tiered academic path. Formal training began with a comprehensive specialization in Byzantine iconography painting at the Jerusalem Greek Orthodox Patriarchate, providing a foundational mastery of traditional technical media, precision, and historical glazing techniques. This classical discipline was subsequently expanded into contemporary academic contexts, earning a Bachelor of Education in Fine Arts B.Ed.FA from HaMidrasha Faculty of the Arts in Kfar Saba, followed by MFA studies at the Bezalel Academy of Arts and Design.",
+    "section4Text1": "The technical command and theoretical depth behind this practice were refined through a rigorous, multi-tiered academic path. Formal training began with a comprehensive specialization in Byzantine iconography painting at the Jerusalem Greek Orthodox Patriarchate, providing a foundational mastery of traditional technical media, precision, and historical glazing techniques. This classical discipline was subsequently expanded into contemporary academic contexts, earning a Bachelor of Education in Fine Arts B.Ed.FA from HaMidrasha Faculty of the Arts, followed by MFA studies at the Bezalel Academy of Arts.",
     "section4Text2": "Throughout this academic journey and a subsequent five-year period working as a tattoo artist, Medvedev's vocabulary continuously evolved. Medvedev engaged deeply with the deliberately crude, rule-breaking aesthetics of the 'Bad Painting' movement, utilizing raw, expressive brushwork to challenge conventional academic standards, while further sharpening a precise, graphic sensitivity to human anatomy.",
     "section4Text3": "The contemporary practice synthesizes these parallel paths into a profound Psychological Realism. The imagery confronts visceral territories across recurring series focused on the grotesque, the anatomy of autopsies, nude portraiture, and modern interpretations of the memento mori. This visual output operates at the intersection of classical reverence and contemporary edge, drawing structural cues from the Old Masters and horror cinema, while being driven by diverse soundscapes spanning classical compositions to underground electronic and heavy music textures.",
     "section4Text4": "Alongside a studio archive of over one thousand works, Medvedev channels this technical and academic heritage into a private educational project, <a href=\"https://profineart.ch\" target=\"_blank\" rel=\"noopener noreferrer\">ProFineArt Studio Basel</a>, providing specialized fine art mentorship in the Basel region.",
@@ -194,15 +194,14 @@
     "viewOnArtfacts": "Track on Artfacts",
     "exhibitionsList": [
       { "year": "2025", "title": "Group: Dreams and Memories", "location": "Meta Space Gallery, London" },
-      { "year": "2013", "title": "Cargo Cult", "location": "MoBY Contemporary Art Museum, Bat Yam" },
-      { "year": "2012", "title": "Bezalel MFA Open Studio", "location": "Bezalel MFA Studios, Tel Aviv" },
-      { "year": "2016", "title": "Group: A Way of Thinking", "location": "Serge Tiroche Contemporary, Jaffa" },
-      { "year": "2011", "title": "Solo: Distorted Idyll", "location": "Serge Tiroche Contemporary, Jaffa" },
-      { "year": "2010", "title": "Solo: Graduation Exhibition", "location": "HaMidrasha – Faculty of the Arts, Kfar Saba" },
-      { "year": "2011", "title": "Group: Rodina", "location": "HaPiramida Contemporary Center, Haifa" },
-      { "year": "2012", "title": "Group: Without Money", "location": "Gross Gallery, Tel Aviv" },
-      { "year": "2010", "title": "Group: Story Slam", "location": "Kishon Gallery, Tel Aviv" },
-      { "year": "2010", "title": "Wall Art", "location": "Gymnasium Herzliya, Tel Aviv" }
+      { "year": "2013", "title": "Cargo Cult", "location": "MoBY Contemporary Art Museum" },
+      { "year": "2012", "title": "Bezalel MFA Open Studio", "location": "Bezalel MFA Studios" },
+      { "year": "2016", "title": "Group: A Way of Thinking", "location": "Serge Tiroche Contemporary" },
+      { "year": "2011", "title": "Solo: Distorted Idyll", "location": "Serge Tiroche Contemporary" },
+      { "year": "2010", "title": "Solo: Graduation Exhibition", "location": "HaMidrasha – Faculty of the Arts" },
+      { "year": "2011", "title": "Group: Rodina", "location": "HaPiramida Contemporary Center" },
+      { "year": "2012", "title": "Group: Without Money", "location": "Gross Gallery" },
+      { "year": "2010", "title": "Group: Story Slam", "location": "Kishon Gallery" }
     ],
     
   "publicationsTitle": "Publications",
@@ -210,19 +209,19 @@
     {
       "year": "2013",
       "title": "Cargo Cult, exhibition catalogue",
-      "source": "MoBY Museum of Contemporary Art, Bat Yam (Scribd)",
+      "source": "MoBY Museum of Contemporary Art (Scribd)",
       "url": "https://www.scribd.com/document/692968443/MoBY-CargoCult-Catalog"
     },
     {
       "year": "2013",
       "title": "Cargo Cult, video of the exhibition",
-      "source": "MoBY Museum of Contemporary Art, Bat Yam (YouTube)",
+      "source": "MoBY Museum of Contemporary Art (YouTube)",
       "url": "https://www.youtube.com/watch?v=B6RZnMEQ_LM"
     },
     {
       "year": "2013",
       "title": "Feature on the Cargo Cult exhibition",
-      "source": "National Centre for Contemporary Arts, Russia (NCCA)",
+      "source": "National Centre for Contemporary Arts (NCCA)",
       "url": "http://www.ncca.ru/mediaitem?filial=2&itemid=11714&listpage=35"
     },
     {  "year": "2013",

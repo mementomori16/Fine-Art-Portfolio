@@ -13,7 +13,7 @@ interface LayoutClientManagerProps {
 
 export default function LayoutClientManager({ children }: LayoutClientManagerProps) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHome = pathname === "/" || /^\/(de|fr|ru)\/?$/.test(pathname);
   const [curtainHasOpened, setCurtainHasOpened] = useState(false);
 
   if (isHome) {

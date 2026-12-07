@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { Open_Sans, Cormorant_Garamond } from "next/font/google";
 import NavMobile from "../src/components/NavMobile/NavMobile";
 import Footer from "../src/components/Footer/Footer";
@@ -6,45 +7,39 @@ import CookieBanner from "../src/components/CookieBanner/CookieBanner";
 import LayoutClientManager from "../src/components/LayoutClientWrapper/LayoutClientWrapper";
 import I18nProvider from "../src/I18nProvider";
 
-// Custom SCSS
 import "./global.scss";
 import "./mainLayout.scss";
 
-// Основной текст: как раньше
 const baseFont = Open_Sans({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["300", "400", "500", "600", "700"],
   display: "swap",
   variable: "--font-base",
 });
 
-// Заголовки: антиква
 const displayFont = Cormorant_Garamond({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-display",
 });
 
-export default function RootLayout({
+const LOCALES = ["en", "de", "fr", "ru"];
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const headerLang = (await headers()).get("x-lang") ?? "en";
+  const lang = LOCALES.includes(headerLang) ? headerLang : "en";
+
   return (
-    <html lang="en" className={`${baseFont.variable} ${displayFont.variable}`}>
-      <head>
-        <link
-          rel="preload"
-          as="image"
-          href="/clean-curtain.png"
-          fetchPriority="high"
-        />
-      </head>
+    <html lang={lang} className={`${baseFont.variable} ${displayFont.variable}`}>
       <body className="app-container">
         <div className="site-bg" aria-hidden="true" />
 
-        <I18nProvider>
+        <I18nProvider initialLang={lang}>
           <NavMobile />
 
           <main className="main-content">

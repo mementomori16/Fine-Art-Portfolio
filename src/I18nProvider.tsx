@@ -9,9 +9,18 @@ const SUPPORTED = ["en", "de", "fr", "ru"];
 
 interface I18nProviderProps {
   children: React.ReactNode;
+  initialLang?: string;
 }
 
-export default function I18nProvider({ children }: I18nProviderProps) {
+export default function I18nProvider({ children, initialLang = "en" }: I18nProviderProps) {
+  // Язык из адреса ставится до первой отрисовки, поэтому английский не мигает.
+  // На сервере язык задаётся для каждого запроса заново.
+  if (typeof window === "undefined") {
+    if (i18n.language !== initialLang) i18n.changeLanguage(initialLang);
+  } else if (initialLang !== "en" && i18n.language !== initialLang) {
+    i18n.changeLanguage(initialLang);
+  }
+
   const [isReady, setIsReady] = useState(i18n.isInitialized);
   const restoredRef = useRef(false);
 
@@ -31,13 +40,16 @@ export default function I18nProvider({ children }: I18nProviderProps) {
     };
 
     const restore = () => {
-      try {
-        const saved = localStorage.getItem(LANG_KEY);
-        if (saved && SUPPORTED.includes(saved) && saved !== i18n.language) {
-          i18n.changeLanguage(saved);
+      // Если язык задан адресом, сохранённый выбор не трогаем
+      if (initialLang === "en") {
+        try {
+          const saved = localStorage.getItem(LANG_KEY);
+          if (saved && SUPPORTED.includes(saved) && saved !== i18n.language) {
+            i18n.changeLanguage(saved);
+          }
+        } catch {
+          /* не критично */
         }
-      } catch {
-        /* не критично */
       }
       restoredRef.current = true;
       apply(i18n.language);
@@ -56,7 +68,7 @@ export default function I18nProvider({ children }: I18nProviderProps) {
       i18n.off("languageChanged", onChanged);
       i18n.off("initialized", restore);
     };
-  }, []);
+  }, [initialLang]);
 
   if (!isReady) {
     return null;
