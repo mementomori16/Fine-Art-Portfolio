@@ -1,43 +1,15 @@
 import { notFound } from "next/navigation";
 import { PAINTINGS } from "../../../data/paintings";
 import ArtworkPageClient from "./ArtworkPageClient";
-import englishData from "../../../../public/locales/english.json";
-import germanData from "../../../../public/locales/german.json";
-import frenchData from "../../../../public/locales/french.json";
-
-const SITE = "https://ilyamedvedev.com";
-
-type LocaleDict = Record<string, unknown>;
-
-const LOCALE_DICTS: Record<"en" | "de" | "fr", LocaleDict> = {
-  en: englishData as LocaleDict,
-  de: germanData as LocaleDict,
-  fr: frenchData as LocaleDict,
-};
-
-const getTranslationFromDict = (dict: LocaleDict, key: string): string | undefined => {
-  const keys = key.split(".");
-  let current: unknown = dict;
-
-  for (const part of keys) {
-    if (current && typeof current === "object" && part in current) {
-      current = (current as Record<string, unknown>)[part];
-    } else {
-      return undefined;
-    }
-  }
-
-  return typeof current === "string" && current.trim().length > 0 ? current.trim() : undefined;
-};
-
-const getTranslation = (key: string, lang: "en" | "de" | "fr" = "en"): string | undefined => {
-  return (
-    getTranslationFromDict(LOCALE_DICTS[lang], key) ||
-    getTranslationFromDict(LOCALE_DICTS.en, key) ||
-    getTranslationFromDict(LOCALE_DICTS.de, key) ||
-    getTranslationFromDict(LOCALE_DICTS.fr, key)
-  );
-};
+import {
+  SITE,
+  getLang,
+  tr,
+  alternatesFor,
+  pageUrl,
+  OG_LOCALE,
+  ARTWORK_TAIL,
+} from "../../../lib/langMeta";
 
 const formatFallbackTitle = (slug: string, id: string): string => {
   const source = slug || id;
@@ -47,58 +19,71 @@ const formatFallbackTitle = (slug: string, id: string): string => {
 // Обрезка под 1200x630 для соцсетей (только для Cloudinary-ссылок)
 const ogImage = (url: string): string =>
   url.includes("/upload/")
-    ? url.replace("/upload/", "/upload/c_fill,g_auto,w_1200,h_630,q_auto,f_jpg/")
+    ? url.replace("/upload/", "/upload/c_fill,g_auto,w_1200,h_630,q_auto:eco,f_jpg/")
     : url;
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string; category: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; category: string }>;
+}) {
   const { slug, category } = await params;
+  const lang = await getLang();
   const painting = PAINTINGS.find((p) => p.id === slug && p.category === category);
 
   if (!painting) return { title: "Ilya Medvedev" };
 
-  const title = getTranslation(`artwork.${painting.id}.title`, "en") || formatFallbackTitle(painting.slug, painting.id);
-  const medium = getTranslation(`artwork.${painting.id}.medium`, "en");
-  const size = getTranslation(`artwork.${painting.id}.size`, "en");
-  const customDescription = getTranslation(`artwork.${painting.id}.description`, "en");
+  const title = tr(`artwork.${painting.id}.title`, lang) || formatFallbackTitle(painting.slug, painting.id);
+  const medium = tr(`artwork.${painting.id}.medium`, lang);
+  const size = tr(`artwork.${painting.id}.size`, lang);
+  const custom = tr(`artwork.${painting.id}.description`, lang);
 
   const description =
-    customDescription ||
-    [title, medium, size].filter(Boolean).join(", ") + ". Original artwork by Ilya Medvedev, Basel.";
+    custom || `${[title, medium, size].filter(Boolean).join(", ")}. ${ARTWORK_TAIL[lang]}`;
 
-  const url = `${SITE}/artwork/${category}/${painting.id}`;
-  const rawImage = painting.images?.large || painting.thumbnail || "";
-  const image = rawImage ? ogImage(rawImage) : "";
+  const path = `/artwork/${category}/${painting.id}`;
+  const url = pageUrl(path, lang);
+  const raw = painting.images?.large || painting.thumbnail || "";
+  const image = raw ? ogImage(raw) : "";
+  const fullTitle = `${title} | Ilya Medvedev`;
 
   return {
-    title: `${title} | Ilya Medvedev`,
+    title: fullTitle,
     description,
-    alternates: { canonical: url },
+    alternates: alternatesFor(path, lang),
     openGraph: {
-      title: `${title} | Ilya Medvedev`,
+      title: fullTitle,
       description,
       url,
       type: "article",
+      locale: OG_LOCALE[lang],
+      siteName: "Ilya Medvedev",
       images: image ? [{ url: image, width: 1200, height: 630, alt: title }] : [],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${title} | Ilya Medvedev`,
+      title: fullTitle,
       description,
       images: image ? [image] : [],
     },
   };
 }
 
-export default async function ArtworkPage({ params }: { params: Promise<{ category: string; slug: string }> }) {
+export default async function ArtworkPage({
+  params,
+}: {
+  params: Promise<{ category: string; slug: string }>;
+}) {
   const { category, slug } = await params;
+  const lang = await getLang();
 
   const painting = PAINTINGS.find((p) => p.id === slug && p.category === category);
   if (!painting) notFound();
 
-  const title = getTranslation(`artwork.${painting.id}.title`, "en") || formatFallbackTitle(painting.slug, painting.id);
-  const medium = getTranslation(`artwork.${painting.id}.medium`, "en") || "";
-  const size = getTranslation(`artwork.${painting.id}.size`, "en") || "";
-  const description = getTranslation(`artwork.${painting.id}.description`, "en") || "";
+  const title = tr(`artwork.${painting.id}.title`, lang) || formatFallbackTitle(painting.slug, painting.id);
+  const medium = tr(`artwork.${painting.id}.medium`, lang) || "";
+  const size = tr(`artwork.${painting.id}.size`, lang) || "";
+  const description = tr(`artwork.${painting.id}.description`, lang) || "";
 
   const allImages = [
     painting.images?.large,
@@ -120,7 +105,8 @@ export default async function ArtworkPage({ params }: { params: Promise<{ catego
     "@context": "https://schema.org",
     "@type": "VisualArtwork",
     name: title,
-    url: `${SITE}/artwork/${category}/${painting.id}`,
+    url: pageUrl(`/artwork/${category}/${painting.id}`, lang),
+    inLanguage: lang,
     creator: {
       "@type": "Person",
       name: "Ilya Medvedev",

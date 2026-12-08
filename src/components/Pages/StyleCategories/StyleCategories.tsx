@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
+import LocalizedLink from "../../LocalizedLink/LocalizedLink";
 import { STYLE_CATEGORIES } from "../../../../app/data/paintings";
 import "./styleCategories.scss";
 
@@ -27,12 +27,10 @@ const StyleCategories: React.FC = () => {
           const imageSrc = item.coverImage;
           if (!imageSrc) return null;
 
-          // ключ жанра: из titleKey (или slug), без префиксов
           const rawKey = String(item.titleKey || item.slug || "")
             .replace(/^styleCategories\./, "")
             .replace(/^styles\./, "");
 
-          // название берётся из выбранного языка; английский из данных только запасной вариант
           const translatedTitle = String(
             t(`styleCategories.${rawKey}`, {
               defaultValue: item.name || slugToTitle(String(item.slug || rawKey)),
@@ -42,7 +40,7 @@ const StyleCategories: React.FC = () => {
           const href = item.isUpcoming ? "#" : `/stylecategories/${item.slug}`;
 
           return (
-            <Link
+            <LocalizedLink
               href={href}
               key={item.id || index}
               className={`home-category-card ${item.isUpcoming ? "is-upcoming" : ""}`}
@@ -80,7 +78,7 @@ const StyleCategories: React.FC = () => {
                     : String(t("common.viewGallery", "View Gallery"))}
                 </span>
               </div>
-            </Link>
+            </LocalizedLink>
           );
         })}
       </div>

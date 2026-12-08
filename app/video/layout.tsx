@@ -1,19 +1,25 @@
-import type { Metadata } from "next";
-import { VIDEO_SEO, SITE } from "@/app/lib/seoPages";
+import { VIDEO_SEO } from "../lib/seoPages";
+import { getLang, tr, alternatesFor, pageUrl, OG_LOCALE } from "../lib/langMeta";
 
-const title = `${VIDEO_SEO.title} | Ilya Medvedev`;
+export async function generateMetadata() {
+  const lang = await getLang();
+  const title = `${tr("nav.video", lang) ?? "Video"} | Ilya Medvedev`;
+  const description = VIDEO_SEO[lang];
 
-export const metadata: Metadata = {
-  title,
-  description: VIDEO_SEO.description,
-  alternates: { canonical: `${SITE}/video` },
-  openGraph: {
+  return {
     title,
-    description: VIDEO_SEO.description,
-    url: `${SITE}/video`,
-    type: "website",
-  },
-};
+    description,
+    alternates: alternatesFor("/video", lang),
+    openGraph: {
+      title,
+      description,
+      url: pageUrl("/video", lang),
+      siteName: "Ilya Medvedev",
+      locale: OG_LOCALE[lang],
+      type: "website",
+    },
+  };
+}
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return <>{children}</>;

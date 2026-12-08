@@ -98,7 +98,7 @@ export default function ArtworkInfo({ painting, currentImageIndex = 0, setCurren
             <img
               key={idx}
               src={thumbUrl}
-              alt={`View thumbnail option ${idx + 1}`}
+              alt={`${t(titleKey)} ${idx + 1}`}
               className={currentImageIndex === idx ? "active" : ""}
               onClick={() => setCurrentImageIndex && setCurrentImageIndex(idx)}
             />

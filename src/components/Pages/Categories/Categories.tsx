@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
+import LocalizedLink from "../../LocalizedLink/LocalizedLink";
 import { CATEGORY_COVERS } from "../../../../app/data/paintings";
 import "./categories.scss";
 
@@ -23,7 +23,7 @@ const Categories: React.FC = () => {
       <div className="home-categories-grid style-grid-three">
         {featuredCategories.map((category) => {
           return (
-            <Link
+            <LocalizedLink
               href={`/categories/${category.slug}`}
               key={category.id}
               className="home-category-card"
@@ -60,7 +60,7 @@ const Categories: React.FC = () => {
                   {t("common.viewGallery", "View Gallery")}
                 </span>
               </div>
-            </Link>
+            </LocalizedLink>
           );
         })}
       </div>

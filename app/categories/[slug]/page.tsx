@@ -7,21 +7,13 @@ import {
   groupPaintingsByYear,
   getAvailableYears,
 } from "../../data/paintings";
-import { CATEGORY_SEO, SITE } from "../../lib/seoPages";
+import { CATEGORY_SEO } from "../../lib/seoPages";
+import { DICTS, getLang, alternatesFor, pageUrl, OG_LOCALE } from "../../lib/langMeta";
 import ArtworkCard from "../../../src/components/ArtworkCard/ArtworkCard";
 import CategoryTitle from "../../../src/components/CategoryTitle/CategoryTitle";
-import englishData from "../../../public/locales/english.json";
-import germanData from "../../../public/locales/german.json";
-import frenchData from "../../../public/locales/french.json";
 import "../../../src/components/CategoryGallery/categoryGallery.scss";
 
 type LocaleDict = Record<string, any>;
-
-const LOCALE_DICTS: Record<"en" | "de" | "fr", LocaleDict> = {
-  en: englishData as LocaleDict,
-  de: germanData as LocaleDict,
-  fr: frenchData as LocaleDict,
-};
 
 function resolveCategoryKey(slug: string, titleKey?: string): string {
   const cleaned = (titleKey || slug)
@@ -65,35 +57,31 @@ function formatSlugFallback(slug: string): string {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const lang = await getLang();
   const category = CATEGORY_COVERS.find((c) => c.slug === slug);
   if (!category) return { title: "Gallery | Ilya Medvedev" };
 
-  const titleEn =
-    getCategoryTitleFromDict(LOCALE_DICTS.en, slug, category.titleKey) || formatSlugFallback(slug);
+  const name =
+    getCategoryTitleFromDict(DICTS[lang], slug, category.titleKey) ||
+    getCategoryTitleFromDict(DICTS.en, slug, category.titleKey) ||
+    formatSlugFallback(slug);
 
-  const siteName = "Ilya Medvedev";
-  const title = `${titleEn} | ${siteName}`;
-  const description =
-    CATEGORY_SEO[slug]?.description ?? `${titleEn}. Works by Ilya Medvedev, based in Basel.`;
-  const url = `${SITE}/categories/${slug}`;
+  const title = `${name} | Ilya Medvedev`;
+  const description = CATEGORY_SEO[slug]?.[lang] ?? `${name}. Ilya Medvedev, Basel.`;
+  const path = `/categories/${slug}`;
 
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: alternatesFor(path, lang),
     openGraph: {
       title,
       description,
-      url,
+      url: pageUrl(path, lang),
+      siteName: "Ilya Medvedev",
+      locale: OG_LOCALE[lang],
       images: category.cloudinaryId
-        ? [
-            {
-              url: category.cloudinaryId,
-              width: 1200,
-              height: 630,
-              alt: titleEn,
-            },
-          ]
+        ? [{ url: category.cloudinaryId, width: 1200, height: 630, alt: name }]
         : [],
       type: "website",
     },
@@ -114,7 +102,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps) 
 
   const headingKey = resolveCategoryKey(slug, currentCategory.titleKey);
   const fallbackTitle =
-    getCategoryTitleFromDict(LOCALE_DICTS.en, slug, currentCategory.titleKey) ||
+    getCategoryTitleFromDict(DICTS.en, slug, currentCategory.titleKey) ||
     formatSlugFallback(slug);
 
   const isByYears = slug === "works-by-years";
