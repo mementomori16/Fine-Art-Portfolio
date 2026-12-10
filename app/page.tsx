@@ -2,7 +2,7 @@ import Home from "@/src/components/Pages/Home/Home";
 import { getLang, alternatesFor, pageUrl, OG_LOCALE, type Lang } from "./lib/langMeta";
 
 const OG_IMAGE =
-  "https://res.cloudinary.com/dpayqcrg5/image/upload/c_fill,g_auto,w_1200,h_630,q_auto:eco,f_jpg/v1779613717/IMGP3286PH26-2-500b_nidce0.jpg";
+  "https://res.cloudinary.com/dpayqcrg5/image/upload/c_fill,g_auto,w_1200,h_630,q_auto:good,f_jpg/v1779613717/IMGP3286PH26-2-500b_nidce0.jpg";
 
 const DESCRIPTION: Record<Lang, string> = {
   en: "Fine art paintings and drawings by Ilya Medvedev, based in Basel.",
